@@ -184,27 +184,53 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .stamps button:nth-child(5).on,.stamps button:nth-child(10).on{background:var(--gold);border-color:var(--gold)}
 @keyframes stamp{from{transform:scale(1.5) rotate(-12deg)}}
 
-/* ambassador banner, styled after her Instagram post */
-.amb{margin-top:22px!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:26px;padding:22px clamp(18px,3vw,34px);border-radius:24px;text-decoration:none;color:var(--ink);background:repeating-linear-gradient(90deg,#F6DDE5 0 14px,#FBEEF2 14px 28px);border:1.5px solid var(--line);position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.2,.9,.2,1.3),box-shadow .3s}
-.amb:hover{transform:translateY(-3px);box-shadow:0 16px 34px -18px rgba(166,51,106,.55)}
-.amb-txt{background:#FBEEF2;border-radius:18px;padding:18px 20px;display:grid;justify-items:start;gap:4px}
-.amb-k{font-family:var(--brush);color:#C2577F;font-size:34px;line-height:.9}
-.amb b{font-family:Georgia,"Times New Roman",serif;font-weight:400;color:#C2577F;font-size:clamp(30px,4vw,46px);letter-spacing:-.01em;line-height:1}
-.amb p{margin:8px 0 10px;font-size:15px;color:var(--muted);max-width:40ch}
-.amb-ph{position:relative}
-.amb-ph img{width:100%;aspect-ratio:478/169;object-fit:cover;display:block;border:3px solid #C2577F;border-radius:6px;transform:rotate(1.5deg);box-shadow:0 12px 24px -14px rgba(58,31,40,.5);transition:transform .4s cubic-bezier(.2,.9,.2,1.3)}
-.amb:hover .amb-ph img{transform:rotate(-1deg) scale(1.03)}
-.amb-ph span{position:absolute;right:-6px;bottom:-18px;background:#fff;border:1.5px solid #C2577F;color:#C2577F;font-family:Georgia,serif;font-size:28px;line-height:1;padding:6px 12px;border-radius:6px;text-align:center;transform:rotate(-4deg)}
-.amb-ph span small{display:block;font-family:var(--type);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
-@media (max-width:960px){.amb{grid-template-columns:minmax(0,1fr);gap:22px}.amb-ph{order:-1}}
+/* receipt after ordering */
+.rc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:10px;align-items:start}
+.rc-img{width:100%;border-radius:14px;box-shadow:0 14px 30px -16px rgba(58,31,40,.5);animation:rcin .7s cubic-bezier(.2,.9,.2,1.2) both}
+@keyframes rcin{from{transform:translateY(30px) rotate(-3deg);opacity:0}}
+.rc-side{display:grid;gap:14px;min-width:0}
+.rc-code{background:#fff;border:2px dashed var(--rasp);border-radius:16px;padding:14px 16px;display:grid;gap:2px}
+.rc-code span,.rc-est span{font-family:var(--type);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.rc-code b{font-family:var(--type);font-size:28px;color:var(--rasp);letter-spacing:.06em}.rc-code small{color:var(--muted)}
+.rc-dm{background:#FBEEF2;border-radius:16px;padding:16px;display:grid;gap:8px;justify-items:start}
+.rc-dm p{margin:0;color:var(--muted);font-size:15px}.rc-est{display:flex;align-items:baseline;gap:10px}.rc-est strong{font-family:var(--brush);font-size:40px;color:var(--rasp);font-weight:400}
+.rc-dm>small{font-size:11px;color:var(--muted);margin-top:-6px}
+@media (max-width:760px){.rc{grid-template-columns:minmax(0,1fr)}}
+/* meet the founder */
+.fd{margin-top:22px!important;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:28px;padding:24px clamp(18px,3vw,34px);border-radius:24px;color:var(--ink);background:repeating-linear-gradient(90deg,#F6DDE5 0 14px,#FBEEF2 14px 28px);border:1.5px solid var(--line);position:relative;overflow:hidden}
+.fd-ph{position:relative;perspective:900px;cursor:pointer;outline:none}
+.fd-card{position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.9,.2,1.1);transform:rotateY(var(--ry,0deg)) rotateX(var(--tx,0deg)) rotateZ(var(--tz,1.5deg))}
+.fd-ph.flip .fd-card{--ry:180deg}
+.fd-front,.fd-back{backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid #C2577F;border-radius:8px;background:#fff;padding:10px 10px 40px;box-shadow:0 14px 30px -16px rgba(58,31,40,.55)}
+.fd-front img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:4px}
+.fd-tag{position:absolute;left:14px;bottom:6px;font-family:var(--brush);color:#C2577F;font-size:30px;line-height:1}.fd-tag small{font-family:var(--type);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-left:8px;color:var(--muted)}
+.fd-back{position:absolute;inset:0;transform:rotateY(180deg);display:grid;place-content:center;text-align:center;gap:8px;padding:24px;background:#FFF6F9}
+.fd-back b{font-family:var(--brush);color:#C2577F;font-size:34px;font-weight:400}.fd-back p{margin:0;font-size:17px;max-width:28ch}.fd-back small{color:var(--muted);font-family:var(--type);font-size:11px}
+.fd-hint{position:absolute;right:-4px;top:-12px;background:var(--rasp);color:#fff;font-style:normal;font-family:var(--type);font-size:12px;padding:5px 10px;border-radius:999px;transform:rotate(6deg);animation:fdbob 2.4s ease-in-out infinite}
+@keyframes fdbob{50%{transform:rotate(6deg) translateY(-5px)}}
+.fd-txt{background:#FBEEF2;border-radius:18px;padding:20px 22px;display:grid;justify-items:start;gap:6px;min-width:0;position:relative}
+.fd-k{font-family:var(--brush);color:#C2577F;font-size:34px;line-height:.9}
+.fd-h{font-family:Georgia,"Times New Roman",serif;font-weight:400;color:#C2577F;font-size:clamp(34px,4.4vw,52px);line-height:1;letter-spacing:-.01em}
+.fd-h{background:linear-gradient(90deg,#C2577F,#E88AB0,#C2577F) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:fdsh 5s linear infinite}
+@keyframes fdsh{to{background-position:200% 0}}
+.fd-ch{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.fd-ch button{border:1.5px solid #E7A9BF;background:#fff;color:#A6336A;border-radius:999px;padding:6px 12px;font:700 13px var(--type);cursor:pointer;transition:background .25s,color .25s,transform .2s}
+.fd-ch button[aria-selected="true"]{background:#C2577F;color:#fff;border-color:#C2577F;transform:translateY(-2px)}
+.fd-p{margin:6px 0 10px;font-size:16px;line-height:1.55;color:var(--ink);max-width:46ch;min-height:5.2em}
+.fd-p .cur{display:inline-block;width:2px;height:1em;background:#C2577F;vertical-align:-2px;margin-left:2px;animation:fdc 1s steps(2) infinite}@keyframes fdc{50%{opacity:0}}
+.fd-row{display:flex;flex-wrap:wrap;gap:10px}
+.fd-paint{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:18px}
+.fd-paint i{position:absolute;width:22px;height:32px;border-radius:50% 50% 42% 42%/62% 62% 30% 30%;box-shadow:inset -3px -4px 0 rgba(0,0,0,.08);animation:fdfall 2.2s cubic-bezier(.3,.6,.4,1) forwards}
+@keyframes fdfall{0%{transform:translateY(-40px) rotate(0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translateY(260px) rotate(var(--r)) scale(1);opacity:0}}
+@media (max-width:960px){.fd{grid-template-columns:minmax(0,1fr);gap:22px}}
 
 /* tab change: a raspberry frosting wipe with her logo */
-.wipe{position:fixed;inset:0;z-index:70;pointer-events:none;background:var(--rasp);transform:translateX(-120%);display:grid;place-items:center}
-.wipe::after{content:"";position:absolute;top:0;bottom:0;right:-20px;width:21px;background:radial-gradient(circle at 0 50%,var(--rasp) 13px,transparent 13.5px) 0 0/21px 28px repeat-y}
-.wipe::before{content:"";position:absolute;top:0;bottom:0;left:-20px;width:21px;background:radial-gradient(circle at 100% 50%,var(--rasp) 13px,transparent 13.5px) 0 0/21px 28px repeat-y}
+.wipe{--wp:#F9C9DA;position:fixed;inset:0;z-index:70;pointer-events:none;background:var(--wp);transform:translateX(-120%);display:grid;place-items:center}
+.wipe::after{content:"";position:absolute;top:0;bottom:0;right:-20px;width:21px;background:radial-gradient(circle at 0 50%,var(--wp) 13px,transparent 13.5px) 0 0/21px 28px repeat-y}
+.wipe::before{content:"";position:absolute;top:0;bottom:0;left:-20px;width:21px;background:radial-gradient(circle at 100% 50%,var(--wp) 13px,transparent 13.5px) 0 0/21px 28px repeat-y}
 .wipe img{width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 6px #fff}
-.wipe.go{animation:wipe .62s cubic-bezier(.7,0,.3,1) both}
-.wipe.go img{animation:wspin .62s cubic-bezier(.7,0,.3,1) both}
+.wipe.go{animation:wipe 1.1s cubic-bezier(.65,0,.35,1) both}
+.wipe.go img{animation:wspin 1.1s cubic-bezier(.65,0,.35,1) both}
 @keyframes wipe{0%{transform:translateX(-120%)}42%,58%{transform:translateX(0)}100%{transform:translateX(120%)}}
 @keyframes wspin{0%{transform:scale(.4) rotate(-90deg)}50%{transform:scale(1) rotate(0)}100%{transform:scale(.4) rotate(90deg)}}
 .rise{animation:rise .6s cubic-bezier(.2,.9,.2,1.15) both}
@@ -341,12 +367,22 @@ textarea.inp{min-height:84px;resize:vertical}
 <main class="wrap">
   <!-- HOME -->
   <section class="view" data-view="home">
-    <a class="amb" href="https://ig.me/m/foking.good.nails" target="_blank" rel="noopener">
-      <div class="amb-txt"><span class="amb-k">Join the</span><b>AMBASSADOR</b><span class="amb-k">team</span>
-        <p>Got what it takes to promote my business? Post social media content, share feedback and show your creativity.</p>
-        <span class="btn btn-fill">Apply now in my DMs</span></div>
-      <div class="amb-ph"><img src='PH_ambassador' alt="Foking Good Nails owner showing off her nails"><span>FGN<small>ambassador</small></span></div>
-    </a>
+    <div class="fd" id="founder">
+      <div class="fd-ph" id="fdPh" tabindex="0" role="button" aria-label="Flip the photo">
+        <div class="fd-card"><div class="fd-front"><img src='PH_ambassador' alt="Millie, founder of Foking Good Nails, showing off her nails"><span class="fd-tag">Millie<small>founder</small></span></div>
+        <div class="fd-back"><b>fun fact</b><p id="fdFact"></p><small>tap to flip back</small></div></div>
+        <i class="fd-hint">tap me</i>
+      </div>
+      <div class="fd-txt">
+        <span class="fd-k">Meet the</span><b class="fd-h">founder</b>
+        <div class="fd-ch" role="tablist" aria-label="Millie's story">
+          <button role="tab" aria-selected="true" data-c="0">my story</button><button role="tab" aria-selected="false" data-c="1">my mission</button><button role="tab" aria-selected="false" data-c="2">est. 2025</button>
+        </div>
+        <p class="fd-p" id="fdP" aria-live="polite"></p>
+        <div class="fd-row"><a class="btn btn-fill btn-sm" href="https://ig.me/m/foking.good.nails" target="_blank" rel="noopener">Say hi in my DMs</a><button class="btn btn-line btn-sm" id="fdPolish" type="button">Paint a nail</button></div>
+        <div class="fd-paint" id="fdPaint" aria-hidden="true"></div>
+      </div>
+    </div>
     <div class="home">
       <div>
         <div class="kick">press-on nails · Vaughan, ON</div>
@@ -355,12 +391,12 @@ textarea.inp{min-height:84px;resize:vertical}
         <div class="ctas"><a class="btn btn-fill" href="#design">Design your set</a><a class="btn btn-line" href="#order">Order with your inspo</a></div>
         <div class="quick" data-stagger>
           <a href="#prices"><b>from $10</b><span>see the price list</span></a>
-          <a href="#sets"><b>11 sets</b><span>recent work</span></a>
+          <a href="#sets"><b>10 sets</b><span>recent work</span></a>
           <a href="#contact"><b>1 week</b><span>order ahead</span></a>
         </div>
       </div>
       <div class="homestage" id="homeStage">
-        <span class="tag">drag me · her real case</span>
+        <span class="tag">drag me · the real case</span>
         <a class="btn btn-fill btn-sm go" href="#design">Open the studio</a>
       </div>
     </div>
@@ -409,7 +445,7 @@ textarea.inp{min-height:84px;resize:vertical}
       <a class="btn btn-white" href="#order">Order</a>
     </div>
     <div class="pfoot" data-stagger>
-      <div class="fineprint"><p><b>Length and shape change the price.</b> Longer sets and fancy shapes take more time and more paint.</p><p><b>Estimates are a starting point.</b> Detailed or complicated designs can cost more. I'll look at your inspo and confirm your exact price by DM before you pay.</p><p><b>Paying:</b> once I confirm your price, send it by Interac e-Transfer to <b>foking.good.nails@gmail.com</b>.</p></div>
+      <div class="fineprint"><p><b>Length and shape change the price.</b> Long and extra long sets start higher and show a <b>+</b>, because the final price depends on how long you go.</p><p><b>Estimates are a starting point.</b> Detailed or complicated designs can cost more. I'll look at your inspo and confirm your exact price by DM before you pay.</p><p><b>Paying:</b> once I confirm your price, send it by Interac e-Transfer to <b>foking.good.nails@gmail.com</b>.</p></div>
       <div class="card"><h3>the nail card</h3><p>Buy 5 sets and save 10%. Your 10th set is free. Tap a stamp to fill it up.</p><div class="stamps" id="stamps"></div></div>
     </div>
   </section>
@@ -463,6 +499,7 @@ textarea.inp{min-height:84px;resize:vertical}
         <div data-step="3" hidden>
           <h3>the details</h3>
           <p class="lead">How you want your set, and how I can reach you.</p>
+          <div class="field"><b>Type of set</b><small>for your price estimate</small><div class="row" id="oType" role="group" aria-label="Type of set"></div></div>
           <div class="field"><b>Shape</b><div class="row" id="oShape" role="group" aria-label="Shape"></div></div>
           <div class="field"><b>Length</b><div class="row" id="oLen" role="group" aria-label="Length"></div></div>
           <div class="field"><b>Extras</b><small>optional</small><div class="row" id="oExtra" role="group" aria-label="Extras"></div></div>
@@ -478,7 +515,7 @@ textarea.inp{min-height:84px;resize:vertical}
         </div>
         <div data-step="4" hidden>
           <h3>review & send</h3>
-          <p class="lead">Your photos and details go to me as one order card.</p>
+          <p class="lead">Your photos and details go to me as one receipt, and you get a copy by email.</p>
           <div class="review">
             <img class="cardimg" id="cardImg" alt="Your order card">
             <div class="send">
@@ -492,10 +529,18 @@ textarea.inp{min-height:84px;resize:vertical}
           <div class="navb"><button class="btn btn-line" data-back="3">Back</button><span></span></div>
         </div>
         <div class="done" id="doneBox" hidden>
-          <h3>got it!</h3>
+          <h3>nailed it!</h3>
           <p class="lead" id="doneMsg"></p>
-          <div class="row" style="gap:10px;flex-wrap:wrap"><a class="btn btn-fill" href="https://ig.me/m/foking.good.nails" target="_blank" rel="noopener">DM me now</a>
-          <button class="btn btn-line" id="again">Start another order</button></div>
+          <div class="rc" id="rcBox" hidden>
+            <img class="rc-img" id="rcImg" alt="Your receipt">
+            <div class="rc-side">
+              <div class="rc-code"><span>your order code</span><b id="rcCode"></b><small>Use it in your DM so I can find your order.</small></div>
+              <div class="rc-dm"><b>Send me a DM to confirm your price</b><p>Your price depends on the final design, length and extras.</p><div class="rc-est"><span>estimate</span><strong id="rcEst"></strong></div><small>price may vary based on purchase</small>
+                <a class="btn btn-fill" href="https://ig.me/m/foking.good.nails" target="_blank" rel="noopener">DM @foking.good.nails</a></div>
+              <a class="btn btn-line" id="rcDl" download="foking-good-nails-receipt.jpg" href="#">Download receipt</a>
+            </div>
+          </div>
+          <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn btn-line" id="again">Start another order</button></div>
         </div>
       </div>
     </div>
@@ -505,9 +550,9 @@ textarea.inp{min-height:84px;resize:vertical}
   <section class="view" data-view="contact" hidden>
     <div class="contact">
       <div class="ig">
-        <h2>say hi</h2>
+        <h2>contact</h2>
         <div class="handle">@foking.good.nails</div>
-        <p>Questions, the ambassador team, or the nail card: DM me anytime. Supporting <a href="https://www.instagram.com/fokinggoodtreats/" target="_blank" rel="noopener" style="color:var(--rasp)">@fokinggoodtreats</a> too.</p>
+        <p>Questions, custom orders or the nail card: DM me anytime. Supporting <a href="https://www.instagram.com/fokinggoodtreats/" target="_blank" rel="noopener" style="color:var(--rasp)">@fokinggoodtreats</a> too.</p>
         <div class="row"><a class="btn btn-fill" href="https://ig.me/m/foking.good.nails" target="_blank" rel="noopener">Message me</a><a class="btn btn-line" href="https://www.instagram.com/foking.good.nails/" target="_blank" rel="noopener">View my Instagram</a></div>
         <button class="copy" id="copyIg">copy @foking.good.nails</button>
         <a class="iggrid" href="https://www.instagram.com/foking.good.nails/" target="_blank" rel="noopener" aria-label="Open @foking.good.nails on Instagram" id="iggrid"></a>
@@ -515,7 +560,6 @@ textarea.inp{min-height:84px;resize:vertical}
       <div class="rules" data-stagger>
         <div class="rule"><b>order 1 week ahead</b><p>Every set is hand-painted, so please give me at least a week.</p></div>
         <div class="rule"><b>size photo needed</b><p>Your fingers beside a coin let me size your whole set.</p></div>
-        <div class="rule"><b>ambassador team</b><p>Creative, love nails, 14+ and good with social media? DM me to apply.</p></div>
         <div class="rule"><b>based in Vaughan</b><p>I'll message you to set up pickup once your set is ready.</p></div>
       </div>
     </div>
@@ -572,7 +616,7 @@ function swap(v){$$('.view').forEach(s=>s.hidden=s.dataset.view!==v);scrollTo(0,
 function show(v){if(!VIEWS.includes(v))v='home';if(v===view)return;view=v;
   $$('#tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});moveInd();
   if(first||reduce){first=false;swap(v);return}
-  const w=$('#wipe');w.classList.remove('go');void w.offsetWidth;w.classList.add('go');clearTimeout(wipeT);wipeT=setTimeout(()=>swap(view),260)}
+  const w=$('#wipe');w.classList.remove('go');void w.offsetWidth;w.classList.add('go');clearTimeout(wipeT);wipeT=setTimeout(()=>swap(view),480)}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));addEventListener('resize',moveInd);
 function nav(v){if(location.hash==='#'+v)show(v);else location.hash=v}
 
@@ -587,8 +631,7 @@ const SETS=[
  {img:'PH_lemon-blue',t:'ciao from italy',s:'Customized design',c:'custom',p:'Lemon slices, blue dots and stripes.'},
  {img:'PH_pink-polka',t:'pink polka',s:'Design without charms',c:'design',p:'Hot pink dots with candy stripes.'},
  {img:'PH_plaid-french',t:'plaid french',s:'Simple design',c:'simple',p:'Square french tips with two plaid accents.'},
- {img:'PH_bow-french',t:'bow french',s:'Design with charms',c:'charms',p:'Long square french with little white bows.'},
- {img:'PH_pastel-dot-french',t:'pastel dot tips',s:'Design without charms',c:'design',p:'Almond french tips in pink, blue and yellow dots.'}
+ {img:'PH_bow-french',t:'bow french',s:'Design with charms',c:'charms',p:'Long square french with little white bows.'}
 ];
 const FILT=[['all','All'],['simple','Simple'],['design','Design'],['charms','With charms'],['custom','Customized']];let filt='all',lbIdx=0;
 FILT.forEach(([k,n])=>{const b=document.createElement('button');b.className='pill';b.textContent=n;b.setAttribute('aria-pressed',k==='all');b.onclick=()=>{filt=k;$$('#filters .pill').forEach(x=>x.setAttribute('aria-pressed',x===b));renderGrid()};$('#filters').appendChild(b)});
@@ -604,16 +647,35 @@ $('#lbPrev').onclick=()=>stepLb(-1);$('#lbNext').onclick=()=>stepLb(1);
 addEventListener('keydown',e=>{if($('#lb').hidden)return;if(e.key==='Escape')$('#lb').hidden=true;if(e.key==='ArrowRight')stepLb(1);if(e.key==='ArrowLeft')stepLb(-1)});
 $('#lbUse').onclick=async e=>{await addInspoSrc(SETS[lbIdx].img);$('#lb').hidden=true;bowBurst(e.clientX,e.clientY,14);nav('order');go(1);toast('Added to your inspo')};
 
+/* ---------- meet the founder ---------- */
+{const STORY=["Hi, I'm the founder of Foking Good Nails! I've loved doing my nails since I was 7 years old, and what started as a childhood passion has grown into a business.",
+ "My mission is to make beautiful, salon-quality nails compact, portable, and affordable, so everyone can enjoy a little luxury wherever they go.",
+ "Foking Good Nails, est. 2025. Every set is hand-painted one at a time, made just for you."];
+ const FACTS=["I've been doing nails since I was 7.","Foking Good Nails was founded in 2025.","Salon-quality nails you can take anywhere."];
+ let ci=0,typeT=0,fi=0;const P=$('#fdP');
+ function typeIt(t){clearTimeout(typeT);if(reduce){P.textContent=t;return}let k=0;(function f(){P.innerHTML='';P.textContent=t.slice(0,k);const c=document.createElement('span');c.className='cur';P.appendChild(c);if(k<t.length){k+=2;typeT=setTimeout(f,18)}})()}
+ $$('.fd-ch button').forEach(b=>b.onclick=()=>{ci=+b.dataset.c;$$('.fd-ch button').forEach(x=>x.setAttribute('aria-selected',x===b));typeIt(STORY[ci])});
+ typeIt(STORY[0]);
+ const ph=$('#fdPh'),card=ph.querySelector('.fd-card');$('#fdFact').textContent=FACTS[0];
+ const flip=e=>{const on=!ph.classList.contains('flip');if(on){fi=(fi+1)%FACTS.length;$('#fdFact').textContent=FACTS[fi]}ph.classList.toggle('flip',on);card.style.removeProperty('--tx');card.style.removeProperty('--tz');if(e&&e.clientX)bowBurst(e.clientX,e.clientY,10)};
+ ph.addEventListener('click',flip);ph.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+ if(!reduce&&matchMedia('(hover:hover)').matches){ph.addEventListener('pointermove',e=>{if(ph.classList.contains('flip'))return;const r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.setProperty('--tx',(-y*10)+'deg');card.style.setProperty('--tz',(x*6)+'deg');card.style.transition='transform .15s'});
+  ph.addEventListener('pointerleave',()=>{card.style.removeProperty('--tx');card.style.removeProperty('--tz');card.style.transition=''})}
+ const COLR=['#F7C6D3','#E84A8A','#CC4D82','#C8B6E8','#9FCBEB','#F5DB5C','#A8DFC4','#F7F2EE'];
+ $('#fdPolish').onclick=e=>{const box=$('#fdPaint');for(let i=0;i<14;i++){const n=document.createElement('i');n.style.left=(5+Math.random()*90)+'%';n.style.top='0';n.style.background=COLR[i%COLR.length];n.style.setProperty('--r',(Math.random()*360-180)+'deg');n.style.animationDelay=(i*.06)+'s';box.appendChild(n);setTimeout(()=>n.remove(),2600)}bowBurst(e.clientX,e.clientY,12)};
+}
+
 /* ---------- prices ---------- */
 const TYPES=[['Plain colour',10,10,'One colour, glossy or matte','plain'],['French tips',15,15,'Classic tip in any colour','french'],['Simple design',30,35,'Dots, ombre or a little art','simple'],
  ['Design, no charms',35,50,'Painted patterns, no 3D bits','design'],['Design with charms',45,60,'Pearls, bows, gems and more','charms'],['Customized',50,70,'Your inspo, fully hand-painted','custom']];
 const LENS=['Short','Medium','Long','Extra long'];let cT=0,cL=0,shown=[10,10];
 function pills(el,list,get,set,label){list.forEach((v,i)=>{const b=document.createElement('button');b.className='pill';b.textContent=label?label(v):(Array.isArray(v)?v[0]:v);b.setAttribute('aria-pressed',i===get());
   b.onclick=()=>{set(i);el.querySelectorAll('.pill').forEach((x,j)=>x.setAttribute('aria-pressed',j===i))};el.appendChild(b)})}
-function range(){const t=TYPES[cT];let lo=t[1],hi=t[2];if(cL>=2){if(hi===lo)hi=lo+5;else lo=Math.round((lo+hi)/2)}if(cL===3)hi+=5;return[lo,hi]}
-const fmt=(lo,hi)=>lo===hi?'$'+lo:'$'+lo+'–'+hi;
+function priceFor(ti,li){const t=TYPES[ti];let lo=t[1],hi=t[2];if(li>=2){lo+=li===3?10:5;return[lo,-1]}return[lo,hi]}
+function range(){return priceFor(cT,cL)}
+const fmt=(lo,hi)=>hi<0?'$'+lo+'+':lo===hi?'$'+lo:'$'+lo+'–'+hi;
 function countTo(el,from,to,ms){if(reduce){el.textContent=fmt(to[0],to[1]);return}const t0=performance.now();
-  (function f(now){const k=Math.min(1,(now-t0)/ms),e=1-Math.pow(1-k,3),lo=Math.round(from[0]+(to[0]-from[0])*e),hi=Math.round(from[1]+(to[1]-from[1])*e);el.textContent=fmt(lo,hi);if(k<1)requestAnimationFrame(f)})(t0)}
+  (function f(now){const k=Math.min(1,(now-t0)/ms),e=1-Math.pow(1-k,3),lo=Math.round(from[0]+(to[0]-from[0])*e),hi=to[1]<0?-1:Math.round((from[1]<0?to[1]:from[1])+(to[1]-(from[1]<0?to[1]:from[1]))*e);el.textContent=fmt(lo,hi);if(k<1)requestAnimationFrame(f)})(t0)}
 function calc(){const r=range();countTo($('#cOut'),shown,r,520);shown=r;$('#eName').textContent=TYPES[cT][0];
   $('#cOut').animate&&!reduce&&$('#cOut').animate([{transform:'scale(1.18)'},{transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.9,.2,1.4)'})}
 TYPES.forEach((t,i)=>{const b=document.createElement('button');b.className='tile';b.setAttribute('aria-pressed',i===cT);
@@ -643,7 +705,7 @@ function swatches(el,key,nameKey){COLS.forEach(([n,h])=>{const b=document.create
   inp.oninput=()=>{d3[key]=inp.value;d3[nameKey]='Custom '+inp.value;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));lab.style.background=inp.value;clearTimeout(lab._t);lab._t=setTimeout(()=>rebuild('hop'),90)};el.appendChild(lab)}
 swatches($('#baseSw'),'base','baseN');swatches($('#accSw'),'acc','accN');
 $$('#accSw button').forEach(b=>b.setAttribute('aria-pressed',b.title==='Milky white'));
-function estimate(){const st=STYLES[d3.style].id;if(d3.charms.length)return '$45–60';if(st==='solid')return '$10';if(st==='french')return '$15';return '$30–35'}
+function estimate(){const st=STYLES[d3.style].id,ti=d3.charms.length?4:st==='solid'?0:st==='french'?1:2,li=Object.keys(LEN3).indexOf(d3.len);const r=priceFor(ti,li);return fmt(r[0],r[1])}
 function labels(){$('#vStyle').textContent=STYLES[d3.style].n;$('#vBase').textContent=d3.baseN;$('#vAcc').textContent=d3.accN;$('#vFin').textContent=FIN[d3.fin];$('#vShape').textContent=SHAPES[d3.shape];$('#vLen').textContent=d3.len;$('#vCh').textContent=d3.charms.join(', ')||'None';{const e=$('#est'),n=estimate();if(e.textContent!==n){e.textContent=n;if(!reduce&&e.animate)e.animate([{transform:'scale(1.25)'},{transform:'none'}],{duration:400,easing:'cubic-bezier(.2,.9,.2,1.4)'})}}}
 
 let hasGL=!!(window.THREE&&THREE.OrbitControls),renderer,scene,camera,controls,nailGroup,lid,lidOpen=true,lidT=0,spin=!reduce;
@@ -657,7 +719,7 @@ function hwF(kind,v,L){const W=.5,r0=.2;let w=W*(1+.05*v/L),s,t;
   else if(kind==='Coffin'){s=L*.58;if(v>s){t=(v-s)/(L-s);w*=1-.5*t}}
   else if(kind==='Stiletto'){s=L*.36;if(v>s){t=(v-s)/(L-s);w*=Math.pow(1-t,1.2)}}
   else if(kind==='Oval'){s=L*.66;if(v>s){t=(v-s)/(L-s);w*=Math.sqrt(Math.max(0,1-t*t))}}
-  else{s=L*.48;if(v>s){t=(v-s)/(L-s);w*=Math.pow(Math.max(0,Math.cos(t*Math.PI/2)),.72)}}
+  else{s=L*.44;if(v>s){t=(v-s)/(L-s);w*=Math.pow(Math.max(0,1-Math.pow(t,1.7)),.62)}}
   return Math.max(w,0)}
 function topZ(u,v,L,hw){const q=1-u*u;return NAIL.C*q*(hw/.5)+NAIL.apex*Math.pow(Math.sin(Math.PI*Math.min(1,v/L)),1.5)*q-NAIL.dip*Math.pow(v/L,2)*L*.6}
 function surfZ(x,v,L){const hw=hwF(SHAPES[d3.shape],v,L);if(hw<1e-4)return topZ(0,v,L,0);return topZ(Math.max(-1,Math.min(1,x/hw)),v,L,hw)}
@@ -748,19 +810,19 @@ $('#useDesign').onclick=async e=>{
   if(hasGL){renderer.render(scene,camera);await addInspoSrc(renderer.domElement.toDataURL('image/jpeg',.9))}
   const desc=`${STYLES[d3.style].n}, ${d3.baseN} base, ${d3.accN} accent, ${FIN[d3.fin]}, ${SHAPES[d3.shape]}, ${d3.len}${d3.charms.length?', charms: '+d3.charms.join(' + '):''}`;
   $('#fDesign').value='My 3D design: '+desc;
-  selectPill('#oShape',SHAPES[d3.shape],'shape');selectPill('#oLen',d3.len,'length');
+  {const st=STYLES[d3.style].id;selectPill('#oType',TYPES[d3.charms.length?4:st==='solid'?0:st==='french'?1:2][0],'type')}selectPill('#oShape',SHAPES[d3.shape],'shape');selectPill('#oLen',d3.len,'length');
   bowBurst(e.clientX,e.clientY,18);nav('order');go(1);toast('Your 3D design was added as inspo')};
 
 /* ---------- order ---------- */
 const OEXTRA=['3D bows','Charms','Pearls','Chrome','Cat-eye','Gems'];
-const o={inspo:[],thumb:[],side:'',coin:'',shape:'',length:'',extras:[]};
+const o={inspo:[],thumb:[],side:'',coin:'',shape:'',length:'',extras:[],type:''};
 function opills(el,list,key,multi){list.forEach(v=>{const b=document.createElement('button');b.className='pill';b.dataset.v=v;b.textContent=v;b.setAttribute('aria-pressed','false');el.appendChild(b)});bindP(el,key,multi)}
 function bindP(el,key,multi){el.addEventListener('click',e=>{const b=e.target.closest('.pill');if(!b)return;
   if(multi){const i=o[key].indexOf(b.dataset.v);i<0?o[key].push(b.dataset.v):o[key].splice(i,1);b.setAttribute('aria-pressed',i<0)}
   else{o[key]=b.dataset.v;el.querySelectorAll('.pill').forEach(x=>x.setAttribute('aria-pressed',x===b))}
   if(key==='coin')$('#coinTxt').textContent=b.dataset.v})}
 function selectPill(sel,v,key){o[key]=v;$$(sel+' .pill').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v))}
-opills($('#oShape'),SHAPES,'shape');opills($('#oLen'),Object.keys(LEN3),'length');opills($('#oExtra'),OEXTRA,'extras',true);bindP($('#side'),'side');bindP($('#coin'),'coin');
+opills($('#oType'),TYPES.map(t=>t[0]),'type');opills($('#oShape'),SHAPES,'shape');opills($('#oLen'),Object.keys(LEN3),'length');opills($('#oExtra'),OEXTRA,'extras',true);bindP($('#side'),'side');bindP($('#coin'),'coin');
 function shrink(src){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.85))};im.onerror=rej;im.src=src})}
 function readFile(f){return new Promise((res,rej)=>{if(!f.type.startsWith('image/'))return rej();const fr=new FileReader();fr.onload=()=>shrink(fr.result).then(res,rej);fr.onerror=rej;fr.readAsDataURL(f)})}
 async function addInspoSrc(src){if(o.inspo.length>=4){toast('Up to 4 inspo photos');return}o.inspo.push(await shrink(src));renderT('inspo')}
@@ -773,30 +835,42 @@ function go(n){$$('[data-step]').forEach(s=>s.hidden=+s.dataset.step!==n);$('#do
 function check(n){
   if(n===1){const m=[!o.inspo.length&&'at least one inspo photo',!$('#fDesign').value.trim()&&'a short description of the design you want'].filter(Boolean);if(m.length){$('#err1').textContent='Please add '+m.join(' and ')+'.';return false}$('#err1').textContent=''}
   if(n===2){const m=[!o.side&&'which hands',!o.coin&&'which coin',!o.thumb.length&&'a photo of your fingers with the coin',o.side==='Both hands'&&o.thumb.length===1&&'a photo of your other hand'].filter(Boolean);if(m.length){$('#err2').textContent='Still needed: '+m.join(', ')+'.';return false}}
-  if(n===3){const em=$('#fEmail').value.trim();const m=[!o.shape&&'a shape',!o.length&&'a length',!$('#fName').value.trim()&&'your name',(!em||!$('#fEmail').checkValidity())&&'a valid email',(!$('#fDate').value||$('#fDate').value<$('#fDate').min)&&'a date at least 1 week away'].filter(Boolean);
+  if(n===3){const em=$('#fEmail').value.trim();const m=[!o.type&&'the type of set',!o.shape&&'a shape',!o.length&&'a length',!$('#fName').value.trim()&&'your name',(!em||!$('#fEmail').checkValidity())&&'a valid email',(!$('#fDate').value||$('#fDate').value<$('#fDate').min)&&'a date at least 1 week away'].filter(Boolean);
     if(m.length){$('#err3').textContent='Please add '+m.join(', ')+'.';return false}$('#err3').textContent=''}
   return true}
 $$('[data-next]').forEach(b=>b.onclick=()=>{if(check(+b.dataset.next-1)){go(+b.dataset.next);scrollTo({top:0,behavior:reduce?'auto':'smooth'})}});
 $$('[data-back]').forEach(b=>b.onclick=()=>go(+b.dataset.back));
 function loadI(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
 function cover(g,im,x,y,w,h,r){g.save();g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);g.clip();const k=Math.max(w/im.width,h/im.height);g.drawImage(im,x+(w-im.width*k)/2,y+(h-im.height*k)/2,im.width*k,im.height*k);g.restore()}
-let cardURL='';
-async function buildCard(){const W=1080,H=1500,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');try{await document.fonts.ready}catch(e){}
+let cardURL='',orderCode='';
+const DM_URL='https://ig.me/m/foking.good.nails';
+function newCode(){const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c='';const r=crypto.getRandomValues(new Uint8Array(5));r.forEach(x=>c+=a[x%a.length]);return 'FGN-'+c}
+function orderEst(){const ti=TYPES.findIndex(t=>t[0]===o.type),li=Object.keys(LEN3).indexOf(o.length);if(ti<0||li<0)return '';let r=priceFor(ti,li);if(o.extras.length&&ti<4)r=[r[0],-1];return fmt(r[0],r[1])}
+async function buildCard(){if(!orderCode)orderCode=newCode();const W=1080,H=1820,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');try{await document.fonts.ready}catch(e){}
   g.fillStyle='#FBEEF2';g.fillRect(0,0,W,H);g.strokeStyle='#CC4D82';g.lineWidth=3;g.beginPath();for(let x=30;x<=W-30;x+=4)g.lineTo(x,30+Math.sin(x/18)*5);g.stroke();
   const logo=await loadI($('.logo img').src);if(logo){g.save();g.beginPath();g.arc(120,130,64,0,7);g.clip();g.drawImage(logo,56,66,128,128);g.restore()}
-  g.fillStyle='#CC4D82';g.font='76px "Caveat Brush", cursive';g.fillText('new order',220,140);g.font='28px "Courier Prime", monospace';g.fillText('FOKING GOOD NAILS',224,180);
+  {const nm=$('#fName').value.trim()||'your order';let fs=76;g.font=fs+'px "Caveat Brush", cursive';while(g.measureText(nm).width>560&&fs>40){fs-=4;g.font=fs+'px "Caveat Brush", cursive'}g.fillStyle='#CC4D82';g.fillText(nm,220,140)}
+  g.font='28px "Courier Prime", monospace';g.fillStyle='#CC4D82';g.fillText('FOKING GOOD NAILS · RECEIPT',224,180);
+  g.textAlign='right';g.fillStyle='#3A1F28';g.font='700 30px "Courier Prime", monospace';g.fillText(orderCode,W-60,120);g.fillStyle='#86606C';g.font='24px "Courier Prime", monospace';g.fillText('order code',W-60,152);g.fillText(new Date().toLocaleDateString(),W-60,182);g.textAlign='left';
   const ins=(await Promise.all(o.inspo.map(loadI))).filter(Boolean),th=(await Promise.all(o.thumb.map(loadI))).filter(Boolean);
   g.fillStyle='#3A1F28';g.font='700 26px "Courier Prime", monospace';g.fillText('INSPO',60,262);g.fillText((o.side+' + '+o.coin+' COIN').toUpperCase(),600,262);
   const iy=280,ih=520;if(ins.length===1)cover(g,ins[0],60,iy,500,ih,18);else ins.forEach((im,i)=>{const w=245,h=ins.length>2?255:ih;cover(g,im,60+(i%2)*(w+10),iy+Math.floor(i/2)*(h+10),w,h,14)});
   if(th.length===1)cover(g,th[0],600,iy,420,ih,18);else th.forEach((im,i)=>cover(g,im,600,iy+i*265,420,255,16));
   const d={name:$('#fName').value.trim(),ig:$('#fIg').value.trim(),email:$('#fEmail').value.trim(),date:$('#fDate').value,notes:$('#fNotes').value.trim()};
-  const rows=[['Design',$('#fDesign').value.trim()],['Shape',o.shape],['Length',o.length],['Extras',o.extras.join(', ')||'None'],['Need it by',d.date],['Name',d.name],['Instagram',d.ig||'-'],['Email',d.email]];
+  const rows=[['Design',$('#fDesign').value.trim()],['Type',o.type],['Shape',o.shape],['Length',o.length],['Extras',o.extras.join(', ')||'None'],['Need it by',d.date],['Name',d.name],['Instagram',d.ig||'-'],['Email',d.email]];
   let y=870;rows.forEach(([k,v])=>{g.fillStyle='#86606C';g.font='26px "Courier Prime", monospace';g.fillText(k,60,y);g.fillStyle='#3A1F28';g.font='700 30px "DM Sans", sans-serif';g.fillText(String(v).slice(0,46),320,y);
     g.strokeStyle='rgba(204,77,130,.35)';g.lineWidth=2;g.beginPath();for(let x=60;x<=1020;x+=4)g.lineTo(x,y+18+Math.sin(x/10)*1.5);g.stroke();y+=56});
   if(d.notes){g.fillStyle='#86606C';g.font='26px "Courier Prime", monospace';g.fillText('Notes',60,y);g.fillStyle='#3A1F28';g.font='28px "DM Sans", sans-serif';let line='',ly=y;for(const w of d.notes.replace(/\n/g,' ').split(/\s+/)){const t=line?line+' '+w:w;if(g.measureText(t).width>690){g.fillText(line,320,ly);ly+=38;line=w;if(ly>y+76)break}else line=t}if(line&&ly<=y+76)g.fillText(line,320,ly)}
-  g.fillStyle='#CC4D82';g.font='26px "Courier Prime", monospace';g.textAlign='center';g.fillText('@foking.good.nails · '+new Date().toLocaleDateString(),W/2,H-40);g.textAlign='left';
+  let by=1490;g.fillStyle='#fff';g.strokeStyle='#CC4D82';g.lineWidth=3;g.beginPath();g.roundRect?g.roundRect(60,by,W-120,150,20):g.rect(60,by,W-120,150);g.fill();g.stroke();
+  g.fillStyle='#86606C';g.font='26px "Courier Prime", monospace';g.fillText('ESTIMATED PRICE',90,by+46);
+  g.fillStyle='#CC4D82';g.font='72px "Caveat Brush", cursive';g.fillText(orderEst()||'TBD',90,by+116);
+  g.fillStyle='#86606C';g.font='22px "Courier Prime", monospace';g.fillText('price may vary based on purchase',90,by+140);
+  g.fillStyle='#3A1F28';g.font='700 26px "DM Sans", sans-serif';g.textAlign='right';g.fillText('DM me to confirm your price:',W-90,by+58);g.fillStyle='#CC4D82';g.font='700 30px "DM Sans", sans-serif';g.fillText('@foking.good.nails',W-90,by+98);g.fillStyle='#86606C';g.font='22px "Courier Prime", monospace';g.fillText('ig.me/m/foking.good.nails',W-90,by+130);g.textAlign='left';
+  by=1672;g.fillStyle='#3A1F28';g.font='700 26px "Courier Prime", monospace';g.fillText('NAIL CARD',60,by);g.fillStyle='#86606C';g.font='22px "Courier Prime", monospace';g.fillText('Millie stamps it in person',60,by+30);
+  for(let i=0;i<10;i++){const cx=440+i*58,cy=by+4;g.beginPath();g.arc(cx,cy,23,0,7);g.strokeStyle='#CC4D82';g.lineWidth=2.5;g.setLineDash(i===4||i===9?[]:[5,5]);g.stroke();g.setLineDash([]);g.fillStyle='#CC4D82';g.font='18px "Courier Prime", monospace';g.textAlign='center';g.fillText(i===4?'10%':i===9?'free':String(i+1),cx,cy+6);g.textAlign='left'}
+  g.fillStyle='#CC4D82';g.font='24px "Courier Prime", monospace';g.textAlign='center';g.fillText('fokinggoodnails.ca · thank you!',W/2,H-30);g.textAlign='left';
   cardURL=c.toDataURL('image/jpeg',.88);$('#cardImg').src=cardURL}
-const DONE_MSG="Your order was sent! Now DM me @foking.good.nails to let me know you ordered, and I'll give you your final price. Then you can e-Transfer it to foking.good.nails@gmail.com.";
+const DONE_MSG="Your order was sent! A copy of your receipt is on its way to your email. DM me @foking.good.nails with your order code and I'll confirm your final price. Then you can e-Transfer it to foking.good.nails@gmail.com.";
 $('#sendBtn').onclick=async e=>{const btn=$('#sendBtn'),x=e.clientX,y=e.clientY;$('#err4').textContent='';
   const LIVE=location.protocol==='https:'&&!/claude|localhost|127\.0\.0\.1/.test(location.hostname);
   if(!ORDER_EMAIL||!LIVE){finish('This is a preview, so nothing was sent. On the live site your order card and photos go straight to my email.',x,y);return}
@@ -805,23 +879,27 @@ $('#sendBtn').onclick=async e=>{const btn=$('#sendBtn'),x=e.clientX,y=e.clientY;
     /* A normal form post (not fetch) so FormSubmit attaches the photos. It sends the customer back to #sent afterwards. */
     const f=document.createElement('form');f.method='POST';f.action='https://formsubmit.co/'+encodeURIComponent(ORDER_EMAIL);f.enctype='multipart/form-data';f.hidden=true;
     const add=(k,v)=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.appendChild(i)};
-    add('_subject','New nail order from '+$('#fName').value.trim());add('_cc','marcus2020li10@gmail.com');add('_captcha','false');add('_template','table');
+    add('_subject','New order from '+$('#fName').value.trim()+' ('+orderCode+')');add('_cc','marcus2020li10@gmail.com');add('_captcha','false');add('_template','table');
     add('_next',location.origin+location.pathname+'#sent');add('_replyto',$('#fEmail').value.trim());
+    add('From',$('#fName').value.trim());add('Order code',orderCode);add('Estimated price',(orderEst()||'TBD')+' (price may vary based on purchase)');add('Type of set',o.type);
+    add('_autoresponse',`Hi ${$('#fName').value.trim()}, thanks for your order with Foking Good Nails!\n\nYour order code: ${orderCode}\nType of set: ${o.type}\nShape and length: ${o.shape}, ${o.length}\nExtras: ${o.extras.join(', ')||'None'}\nNeed it by: ${$('#fDate').value}\nEstimated price: ${orderEst()||'TBD'} (price may vary based on purchase)\n\nNext step: DM me on Instagram with your order code so we can finalize your price: ${DM_URL}\nOnce I confirm, pay by Interac e-Transfer to foking.good.nails@gmail.com.\n\nBring this receipt (or your order code) to pickup and I'll stamp your nail card. Buy 5 sets and save 10%, your 10th set is free.\n\n- Millie, Foking Good Nails`);
     add('Design',$('#fDesign').value.trim());add('Name',$('#fName').value.trim());add('Instagram',$('#fIg').value.trim()||'-');add('email',$('#fEmail').value.trim());add('Need it by',$('#fDate').value);
     add('Shape',o.shape);add('Length',o.length);add('Extras',o.extras.join(', ')||'None');add('Sizing',o.side+', '+o.coin+' coin');add('Notes',$('#fNotes').value.trim()||'-');
-    add('Photos attached','Order card + '+o.inspo.length+' inspo + '+o.thumb.length+' hand photo(s)');
+    add('Photos attached','Receipt + '+o.inspo.length+' inspo + '+o.thumb.length+' hand photo(s)');
     const blob=async(src,name)=>new File([await (await fetch(src)).blob()],name,{type:'image/jpeg'});
-    const dt=new DataTransfer();dt.items.add(await blob(cardURL,'order-card.jpg'));
+    const dt=new DataTransfer();dt.items.add(await blob(cardURL,'receipt-'+orderCode+'.jpg'));
     for(const [i,src] of o.inspo.entries())dt.items.add(await blob(src,'inspo-'+(i+1)+'.jpg'));
     for(const [i,src] of o.thumb.entries())dt.items.add(await blob(src,'hand-'+(i+1)+'.jpg'));
     const fi=document.createElement('input');fi.type='file';fi.name='attachment';fi.multiple=true;fi.files=dt.files;f.appendChild(fi);
     if(fi.files.length!==dt.files.length)throw 0;
+    try{sessionStorage.setItem('fgnRc',JSON.stringify({img:cardURL,code:orderCode,est:orderEst()}))}catch(e){}
     document.body.appendChild(f);f.submit()}
   catch(err){$('#err4').textContent="Your order didn't send. Try again, or DM me the order card.";btn.disabled=false;btn.textContent='Send my order'}};
-function finish(msg,x,y){$$('[data-step]').forEach(s=>s.hidden=true);$('#doneMsg').textContent=msg;$('#doneBox').hidden=false;$$('#stepnav li').forEach(li=>{li.classList.remove('on');li.classList.add('done')});bowBurst(x||innerWidth/2,y||innerHeight/2,34)}
-$('#again').onclick=()=>{Object.assign(o,{inspo:[],thumb:[],side:'',coin:'',shape:'',length:'',extras:[]});renderT('inspo');renderT('thumb');$$('.opanel .pill').forEach(x=>x.setAttribute('aria-pressed','false'));['#fName','#fIg','#fEmail','#fDate','#fNotes','#fDesign'].forEach(id=>$(id).value='');const b=$('#sendBtn');b.disabled=false;b.textContent='Send my order';go(1)};
+function showRc(r){if(!r||!r.img){$('#rcBox').hidden=true;return}$('#rcImg').src=r.img;$('#rcDl').href=r.img;$('#rcDl').download='foking-good-nails-receipt-'+r.code+'.jpg';$('#rcCode').textContent=r.code;$('#rcEst').textContent=r.est||'TBD';$('#rcBox').hidden=false}
+function finish(msg,x,y,r){$$('[data-step]').forEach(s=>s.hidden=true);$('#doneMsg').textContent=msg;showRc(r||(cardURL?{img:cardURL,code:orderCode,est:orderEst()}:null));$('#doneBox').hidden=false;$$('#stepnav li').forEach(li=>{li.classList.remove('on');li.classList.add('done')});bowBurst(x||innerWidth/2,y||innerHeight/2,34)}
+$('#again').onclick=()=>{Object.assign(o,{inspo:[],thumb:[],side:'',coin:'',shape:'',length:'',extras:[],type:''});orderCode='';renderT('inspo');renderT('thumb');$$('.opanel .pill').forEach(x=>x.setAttribute('aria-pressed','false'));['#fName','#fIg','#fEmail','#fDate','#fNotes','#fDesign'].forEach(id=>$(id).value='');const b=$('#sendBtn');b.disabled=false;b.textContent='Send my order';go(1)};
 $('#copyIg').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText('@foking.good.nails'):Promise.reject()).then(()=>toast('Copied')).catch(()=>toast('@foking.good.nails'))};
 
-go(1);if(location.hash==='#sent'){show('order');finish(DONE_MSG);history.replaceState(null,'',location.pathname+'#order')}else show(location.hash.slice(1)||'home');setTimeout(moveInd,300);
+go(1);if(location.hash==='#sent'){show('order');let r=null;try{r=JSON.parse(sessionStorage.getItem('fgnRc')||'null')}catch(e){}finish(DONE_MSG,0,0,r);history.replaceState(null,'',location.pathname+'#order')}else show(location.hash.slice(1)||'home');setTimeout(moveInd,300);
 })();
 </script>
