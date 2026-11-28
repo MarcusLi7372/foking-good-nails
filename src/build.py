@@ -16,6 +16,8 @@ html = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light">
 {title}
 <meta name="description" content="Custom hand-painted press-on nails from Vaughan, ON. Design your set in 3D and order with your inspo.">
 <link rel="icon" href="{b64(p('logo.webp'))}">
