@@ -204,7 +204,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .top .wrap{position:relative}
 .acc{max-width:620px;margin:0 auto;display:grid;gap:18px}
 .acc-box,.ncard,.myorders,.admin{background:var(--white);border:1.5px solid var(--line);border-radius:20px;padding:20px}
-.acc-seg{margin-bottom:14px;background:var(--rasp)}
+.acc-seg{margin-bottom:14px;background:#F6DDE5;position:relative;overflow:hidden;box-shadow:inset 0 2px 6px rgba(166,51,106,.15)}
+.acc-seg button{position:relative;z-index:2;color:var(--rasp-2)}
+.acc-seg.full button:not([aria-pressed="true"]),.acc-seg button.lit:not([aria-pressed="true"]){color:#fff}
+.polish{position:absolute;z-index:1;left:0;top:0;bottom:0;width:var(--fill,0%);background:linear-gradient(180deg,#E26A9C 0%,#CC4D82 55%,#A6336A 100%);border-radius:999px 0 0 999px;transition:width .9s cubic-bezier(.3,.9,.3,1)}
+.polish::before{content:"";position:absolute;left:10px;right:14px;top:5px;height:7px;border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,.15));filter:blur(.5px)}
+.polish::after{content:"";position:absolute;top:0;bottom:0;right:-12px;width:24px;background:radial-gradient(circle at 0 50%,#CC4D82 11px,transparent 11.5px) 0 -4px/24px 22px repeat-y;animation:drip 1.6s ease-in-out infinite}
+@keyframes drip{50%{background-position:0 7px}}
+.acc-seg.full .polish{border-radius:999px}.acc-seg.full .polish::after{opacity:0}
+.polish i{position:absolute;right:6px;top:50%;width:6px;height:6px;border-radius:50%;background:#fff;opacity:0;transform:translateY(-50%)}
+.acc-seg.full .polish i{animation:spark .8s ease-out}@keyframes spark{40%{opacity:1;transform:translateY(-50%) scale(2.4)}100%{opacity:0;transform:translateY(-50%) scale(.5)}}
 #accForm{display:grid;gap:12px}#accForm .btn{justify-self:start}
 .ok{color:#2E7D5B;font-weight:700;margin:0}.muted{color:var(--muted);margin:0}
 .ncard{background:repeating-linear-gradient(90deg,#F6DDE5 0 14px,#FBEEF2 14px 28px);display:grid;gap:12px}
@@ -592,7 +601,7 @@ textarea.inp{min-height:84px;resize:vertical}
       <div class="acc-out" id="accOut">
         <div class="vhead"><h2>my nail card</h2><p>Make an account to keep track of your nail card stamps and your orders.</p></div>
         <div class="acc-box">
-          <div class="seg acc-seg" role="tablist" aria-label="Sign in or sign up"><button role="tab" aria-selected="true" aria-pressed="true" data-m="in">Sign in</button><button role="tab" aria-selected="false" aria-pressed="false" data-m="up">Sign up</button></div>
+          <div class="seg acc-seg" id="accSeg" role="tablist" aria-label="Sign in or sign up"><span class="polish" aria-hidden="true"><i></i></span><button role="tab" aria-selected="true" aria-pressed="true" data-m="in">Sign in</button><button role="tab" aria-selected="false" aria-pressed="false" data-m="up">Sign up</button></div>
           <form id="accForm" novalidate>
             <label class="field acc-up" hidden><b>Your name</b><input class="inp" id="aName" autocomplete="name" maxlength="60"></label>
             <label class="field acc-up" hidden><b>Instagram</b><small>optional</small><input class="inp" id="aIg" placeholder="@yourname" maxlength="40"></label>
@@ -986,7 +995,13 @@ $('#copyIg').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText('@f
  const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const cardCode=id=>id.replace(/-/g,'').slice(0,6).toUpperCase();
  function setMode(m){mode=m;$$('.acc-seg button').forEach(b=>{const on=b.dataset.m===m;b.setAttribute('aria-selected',on);b.setAttribute('aria-pressed',on)});$$('.acc-up').forEach(x=>x.hidden=m!=='up');$('#aGo').textContent=m==='up'?'Create my account':'Sign in';$('#aPass').autocomplete=m==='up'?'new-password':'current-password';$('#aForgot').hidden=m==='up';$('#aErr').textContent='';$('#aOk').textContent=''}
- $$('.acc-seg button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+ $$('.acc-seg button').forEach(b=>b.onclick=()=>{setMode(b.dataset.m);polish()});
+ function polish(){const f=mode==='up'?[['#aName',v=>v.trim().length>0],['#aIg',v=>v.trim().length>1],['#aEmail',v=>/.+@.+\..+/.test(v.trim())],['#aPass',v=>v.length>=6]]:[['#aEmail',v=>/.+@.+\..+/.test(v.trim())],['#aPass',v=>v.length>=6]];
+  let k=0;f.forEach(([id,ok])=>{const v=$(id).value;if(ok(v))k+=1;else if(v.length)k+=.35});const pct=Math.min(100,Math.round(k/f.length*100)),seg=$('#accSeg');
+  seg.style.setProperty('--fill',pct+'%');const was=seg.classList.contains('full');seg.classList.toggle('full',pct>=100);
+  $$('.acc-seg button').forEach(b=>{const r=b.getBoundingClientRect(),sr=seg.getBoundingClientRect();b.classList.toggle('lit',(r.left+r.width/2-sr.left)/sr.width*100<pct)});
+  if(pct>=100&&!was){const r=seg.getBoundingClientRect();bowBurst(r.right-20,r.top+r.height/2,12)}}
+ ['#aName','#aIg','#aEmail','#aPass'].forEach(id=>$(id).addEventListener('input',polish));
  function stampsHTML(n){let h='';for(let i=1;i<=10;i++)h+=`<i class="${i<=n?'on':''}" style="animation-delay:${i*.06}s">${i===5?'10%':i===10?'free':i}</i>`;return h}
  async function load(){if(!sb)return;const {data:{user}}=await sb.auth.getUser();me=user;
   $('#acctBtn').classList.toggle('on',!!me);$('#acctLbl').textContent=me?'My card':'Sign in';$('#accOut').hidden=!!me;$('#accIn').hidden=!me;if(!me)return;
