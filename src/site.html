@@ -192,16 +192,23 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .top .wrap{position:relative}
 .acc{max-width:620px;margin:0 auto;display:grid;gap:18px}
 .acc-box,.ncard,.myorders,.admin{background:var(--white);border:1.5px solid var(--line);border-radius:20px;padding:20px}
-.acc-seg{margin-bottom:14px;background:#F6DDE5;position:relative;overflow:hidden;box-shadow:inset 0 2px 6px rgba(166,51,106,.15)}
-.acc-seg button{position:relative;z-index:2;color:var(--rasp-2)}
-.acc-seg.full button:not([aria-pressed="true"]),.acc-seg button.lit:not([aria-pressed="true"]){color:#fff}
-.polish{position:absolute;z-index:1;left:0;top:0;bottom:0;width:var(--fill,0%);background:linear-gradient(180deg,#E26A9C 0%,#CC4D82 55%,#A6336A 100%);border-radius:999px 0 0 999px;transition:width .9s cubic-bezier(.3,.9,.3,1)}
-.polish::before{content:"";position:absolute;left:10px;right:14px;top:5px;height:7px;border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,.15));filter:blur(.5px)}
-.polish::after{content:"";position:absolute;top:0;bottom:0;right:-12px;width:24px;background:radial-gradient(circle at 0 50%,#CC4D82 11px,transparent 11.5px) 0 -4px/24px 22px repeat-y;animation:drip 1.6s ease-in-out infinite}
-@keyframes drip{50%{background-position:0 7px}}
-.acc-seg.full .polish{border-radius:999px}.acc-seg.full .polish::after{opacity:0}
-.polish i{position:absolute;right:6px;top:50%;width:6px;height:6px;border-radius:50%;background:#fff;opacity:0;transform:translateY(-50%)}
-.acc-seg.full .polish i{animation:spark .8s ease-out}@keyframes spark{40%{opacity:1;transform:translateY(-50%) scale(2.4)}100%{opacity:0;transform:translateY(-50%) scale(.5)}}
+.acc-seg{margin-bottom:16px;background:linear-gradient(180deg,#F3D3DE,#FBEAF0);position:relative;overflow:hidden;box-shadow:inset 0 2px 5px rgba(166,51,106,.18),inset 0 -1px 0 #fff;padding:5px}
+.acc-seg button{position:relative;z-index:3;color:var(--rasp-2);background:transparent!important;flex:1;border:2px solid transparent!important;transition:color .25s,border-color .25s}
+.acc-seg button[aria-pressed="true"]{border-color:rgba(166,51,106,.55)!important;color:var(--rasp-2);box-shadow:0 1px 0 rgba(255,255,255,.6)}
+.acc-seg button.lit{color:#fff;text-shadow:0 1px 2px rgba(120,20,60,.35)}.acc-seg button.lit[aria-pressed="true"]{border-color:rgba(255,255,255,.9)!important}
+.polish{position:absolute;z-index:1;left:0;top:0;bottom:0;width:calc(var(--fill,0) * 1%);min-width:0;border-radius:999px;overflow:hidden;
+  background:linear-gradient(180deg,#F08CB5 0%,#D9578E 38%,#C13F77 70%,#9E2C62 100%);box-shadow:inset 0 -3px 6px rgba(90,10,45,.25);transition:width .28s cubic-bezier(.25,1.2,.4,1)}
+.polish::before{content:"";position:absolute;left:12px;right:16px;top:4px;height:35%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0))}
+.polish::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 2.6s ease-in-out infinite}
+@keyframes shine{0%{left:-45%}60%,100%{left:110%}}
+.polish b{position:absolute;bottom:-6px;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);animation:bub 2.4s linear infinite}
+@keyframes bub{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:.9}100%{transform:translateY(-44px) scale(1.1);opacity:0}}
+.blob{position:absolute;z-index:2;top:50%;left:calc(var(--fill,0) * 1%);width:26px;height:110%;margin-left:-16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F7A3C4,#C94680 60%,#A6336A);transform:translateY(-50%) scale(var(--bs,0));transition:left .28s cubic-bezier(.25,1.2,.4,1),transform .3s;pointer-events:none}
+.acc-seg.typing .blob{animation:squish .32s ease-out}
+@keyframes squish{30%{transform:translateY(-50%) scale(calc(var(--bs,1)*1.25),calc(var(--bs,1)*.8))}}
+.acc-seg.full .blob{--bs:0!important}
+.acc-seg.full .polish{animation:glow 1s ease-out}@keyframes glow{40%{filter:brightness(1.35) saturate(1.2)}}
+.acc-seg.full .polish::after{animation-duration:1.2s}
 #accForm{display:grid;gap:12px}#accForm .btn{justify-self:start}
 .ok{color:#2E7D5B;font-weight:700;margin:0}.muted{color:var(--muted);margin:0}
 .ncard{background:repeating-linear-gradient(90deg,#F6DDE5 0 14px,#FBEEF2 14px 28px);display:grid;gap:12px}
@@ -589,7 +596,7 @@ textarea.inp{min-height:84px;resize:vertical}
       <div class="acc-out" id="accOut">
         <div class="vhead"><h2>my nail card</h2><p>Make an account to keep track of your nail card stamps and your orders.</p></div>
         <div class="acc-box">
-          <div class="seg acc-seg" id="accSeg" role="tablist" aria-label="Sign in or sign up"><span class="polish" aria-hidden="true"><i></i></span><button role="tab" aria-selected="true" aria-pressed="true" data-m="in">Sign in</button><button role="tab" aria-selected="false" aria-pressed="false" data-m="up">Sign up</button></div>
+          <div class="seg acc-seg" id="accSeg" role="tablist" aria-label="Sign in or sign up"><span class="polish" aria-hidden="true"><b style="left:12%;animation-delay:0s"></b><b style="left:35%;animation-delay:.8s"></b><b style="left:58%;animation-delay:1.5s"></b><b style="left:80%;animation-delay:.4s"></b></span><span class="blob" aria-hidden="true"></span><button role="tab" aria-selected="true" aria-pressed="true" data-m="in">Sign in</button><button role="tab" aria-selected="false" aria-pressed="false" data-m="up">Sign up</button></div>
           <form id="accForm" novalidate>
             <label class="field acc-up" hidden><b>Your name</b><input class="inp" id="aName" autocomplete="name" maxlength="60"></label>
             <label class="field acc-up" hidden><b>Instagram</b><small>optional</small><input class="inp" id="aIg" placeholder="@yourname" maxlength="40"></label>
@@ -983,12 +990,14 @@ $('#copyIg').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText('@f
  const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const cardCode=id=>id.replace(/-/g,'').slice(0,6).toUpperCase();
  function setMode(m){mode=m;$$('.acc-seg button').forEach(b=>{const on=b.dataset.m===m;b.setAttribute('aria-selected',on);b.setAttribute('aria-pressed',on)});$$('.acc-up').forEach(x=>x.hidden=m!=='up');$('#aGo').textContent=m==='up'?'Create my account':'Sign in';$('#aPass').autocomplete=m==='up'?'new-password':'current-password';$('#aForgot').hidden=m==='up';$('#aErr').textContent='';$('#aOk').textContent=''}
- $$('.acc-seg button').forEach(b=>b.onclick=()=>{setMode(b.dataset.m);polish()});
- function polish(){const f=mode==='up'?[['#aName',v=>v.trim().length>0],['#aIg',v=>v.trim().length>1],['#aEmail',v=>/.+@.+\..+/.test(v.trim())],['#aPass',v=>v.length>=6]]:[['#aEmail',v=>/.+@.+\..+/.test(v.trim())],['#aPass',v=>v.length>=6]];
-  let k=0;f.forEach(([id,ok])=>{const v=$(id).value;if(ok(v))k+=1;else if(v.length)k+=.35});const pct=Math.min(100,Math.round(k/f.length*100)),seg=$('#accSeg');
-  seg.style.setProperty('--fill',pct+'%');const was=seg.classList.contains('full');seg.classList.toggle('full',pct>=100);
-  $$('.acc-seg button').forEach(b=>{const r=b.getBoundingClientRect(),sr=seg.getBoundingClientRect();b.classList.toggle('lit',(r.left+r.width/2-sr.left)/sr.width*100<pct)});
-  if(pct>=100&&!was){const r=seg.getBoundingClientRect();bowBurst(r.right-20,r.top+r.height/2,12)}}
+ $$('.acc-seg button').forEach(b=>b.onclick=()=>{setMode(b.dataset.m);polish()});addEventListener('resize',()=>polish());
+ function polish(e){const em=v=>{v=v.trim();return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)?1:Math.min(.9,v.length/16)};
+  const f=mode==='up'?[[$('#aName').value,v=>Math.min(1,v.trim().length/4)],[$('#aIg').value,v=>Math.min(1,v.trim().length/5)],[$('#aEmail').value,em],[$('#aPass').value,v=>Math.min(1,v.length/6)]]:[[$('#aEmail').value,em],[$('#aPass').value,v=>Math.min(1,v.length/6)]];
+  const pct=Math.round(f.reduce((t,[v,fn])=>t+fn(v),0)/f.length*100),seg=$('#accSeg');
+  seg.style.setProperty('--fill',pct);seg.style.setProperty('--bs',pct>0&&pct<100?1:0);const was=seg.classList.contains('full');seg.classList.toggle('full',pct>=100);
+  if(e&&!reduce){seg.classList.remove('typing');void seg.offsetWidth;seg.classList.add('typing')}
+  const sr=seg.getBoundingClientRect();$$('.acc-seg button').forEach(b=>{const r=b.getBoundingClientRect();b.classList.toggle('lit',sr.width&&(r.left+r.width*.72-sr.left)/sr.width*100<pct)});
+  if(pct>=100&&!was&&e){bowBurst(sr.right-24,sr.top+sr.height/2,16)}}
  ['#aName','#aIg','#aEmail','#aPass'].forEach(id=>$(id).addEventListener('input',polish));
  function stampsHTML(n){let h='';for(let i=1;i<=10;i++)h+=`<i class="${i<=n?'on':''}" style="animation-delay:${i*.06}s">${i===5?'10%':i===10?'free':i}</i>`;return h}
  async function load(){if(!sb)return;const {data:{user}}=await sb.auth.getUser();me=user;
@@ -1014,8 +1023,8 @@ $('#copyIg').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText('@f
   const btn=$('#aGo');btn.disabled=true;
   if(mode==='up'){const name=$('#aName').value.trim();if(!name){$('#aErr').textContent='Please add your name.';btn.disabled=false;return}
    const {data,error}=await sb.auth.signUp({email,password:pw,options:{data:{name,instagram:$('#aIg').value.trim()},emailRedirectTo:location.origin+'/#account'}});btn.disabled=false;
-   if(error){$('#aErr').textContent=error.message;return}if(data.session){load();toast('Welcome!')}else $('#aOk').textContent='Almost done! Check your email and tap the link to confirm your account.'}
-  else{const {error}=await sb.auth.signInWithPassword({email,password:pw});btn.disabled=false;if(error){$('#aErr').textContent=/confirm/i.test(error.message)?'Please confirm your email first. Check your inbox for the link.':'Wrong email or password.';return}$('#aPass').value='';load()}});
+   if(error){$('#aErr').textContent=error.message;return}if(data.session){load();toast('Welcome!')}else{const r=await sb.auth.signInWithPassword({email,password:pw});if(r.error)$('#aErr').textContent=r.error.message;else{load();toast('Welcome!')}}}
+  else{const {error}=await sb.auth.signInWithPassword({email,password:pw});btn.disabled=false;if(error){$('#aErr').textContent='Wrong email or password.';return}$('#aPass').value='';load()}});
  $('#aForgot').onclick=async()=>{const email=$('#aEmail').value.trim();if(!email){$('#aErr').textContent='Type your email above first.';return}if(!sb)return;await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/#account'});$('#aOk').textContent='If that email has an account, a reset link is on its way.'};
  $('#signOut').onclick=async()=>{await sb.auth.signOut();load();toast('Signed out')};
  if(sb){sb.auth.onAuthStateChange(async(ev)=>{if(ev==='PASSWORD_RECOVERY'){nav('account');setTimeout(async()=>{const pw=window.prompt('Choose a new password (at least 6 characters)');if(pw&&pw.length>=6){const {error}=await sb.auth.updateUser({password:pw});toast(error?"Couldn't change your password":'Password changed')}},300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')load()});load()}
