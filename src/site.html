@@ -184,6 +184,33 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .stamps button:nth-child(5).on,.stamps button:nth-child(10).on{background:var(--gold);border-color:var(--gold)}
 @keyframes stamp{from{transform:scale(1.5) rotate(-12deg)}}
 
+/* account + nail card */
+.acct{margin-left:10px;display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--rasp-2);font-weight:700;font-size:14px;text-decoration:none;flex-shrink:0}
+.acct svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.acct.on{background:var(--rasp);color:#fff;border-color:var(--rasp)}
+@media (max-width:760px){.acct{position:absolute;right:max(12px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);padding:7px 10px}.acct span{display:none}}
+.top .wrap{position:relative}
+.acc{max-width:620px;margin:0 auto;display:grid;gap:18px}
+.acc-box,.ncard,.myorders,.admin{background:var(--white);border:1.5px solid var(--line);border-radius:20px;padding:20px}
+.acc-seg{margin-bottom:14px;background:var(--rasp)}
+#accForm{display:grid;gap:12px}#accForm .btn{justify-self:start}
+.ok{color:#2E7D5B;font-weight:700;margin:0}.muted{color:var(--muted);margin:0}
+.ncard{background:repeating-linear-gradient(90deg,#F6DDE5 0 14px,#FBEEF2 14px 28px);display:grid;gap:12px}
+.ncard-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}.ncard-top b{font-family:var(--brush);font-size:34px;color:var(--rasp);font-weight:400}
+.ncard-top span{font-family:var(--type);font-size:13px;color:var(--muted)}.ncard-top strong{color:var(--ink);letter-spacing:.08em}
+.ncard-st{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.ncard-st i{aspect-ratio:1;border-radius:50%;border:2.5px dashed var(--rasp);display:grid;place-items:center;font:700 13px var(--type);color:var(--rasp);font-style:normal;background:#fff;transition:transform .3s}
+.ncard-st i.on{background:var(--rasp);color:#fff;border-style:solid;animation:stp .5s cubic-bezier(.2,.9,.2,1.4) both}
+@keyframes stp{from{transform:scale(1.6) rotate(-20deg);opacity:0}}
+.ncard p{margin:0;font-weight:700}.ncard small{color:var(--muted)}
+.myorders h3,.admin h3{margin:0 0 10px;font-family:var(--brush);font-size:30px;color:var(--rasp);font-weight:400}
+.ord{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px dashed var(--line);font-size:14px;flex-wrap:wrap}.ord b{font-family:var(--type);color:var(--rasp)}
+.admin{border-color:var(--rasp);display:grid;gap:10px}
+.cust{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:12px 0;border-top:1px dashed var(--line)}
+.cust div{min-width:0}.cust b{display:block}.cust small{color:var(--muted);word-break:break-all}
+.cust .ct{display:flex;align-items:center;gap:8px}.cust .ct span{font:700 18px var(--type);color:var(--rasp);min-width:52px;text-align:center}
+.cust button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--rasp);background:#fff;color:var(--rasp);font-size:20px;font-weight:700;cursor:pointer}
+.cust button.plus{background:var(--rasp);color:#fff}.cust .rs{grid-column:1/-1;justify-self:start;width:auto;height:auto;border-radius:999px;padding:6px 12px;font-size:13px}
 /* receipt after ordering */
 .rc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:10px;align-items:start}
 .rc-img{width:100%;border-radius:14px;box-shadow:0 14px 30px -16px rgba(58,31,40,.5);animation:rcin .7s cubic-bezier(.2,.9,.2,1.2) both}
@@ -360,6 +387,7 @@ textarea.inp{min-height:84px;resize:vertical}
       <a href="#order" data-v="order"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>Order</a>
       <a href="#contact" data-v="contact"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>Contact</a>
     </nav>
+    <a class="acct" id="acctBtn" href="#account" aria-label="My account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-7 8-7s7 2.5 8 7"/></svg><span id="acctLbl">Sign in</span></a>
   </div>
   <svg class="wavy" viewBox="0 0 1200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q25 0 50 6 T100 6 T150 6 T200 6 T250 6 T300 6 T350 6 T400 6 T450 6 T500 6 T550 6 T600 6 T650 6 T700 6 T750 6 T800 6 T850 6 T900 6 T950 6 T1000 6 T1050 6 T1100 6 T1150 6 T1200 6" fill="none" stroke="#CC4D82" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
 </header>
@@ -446,7 +474,7 @@ textarea.inp{min-height:84px;resize:vertical}
     </div>
     <div class="pfoot" data-stagger>
       <div class="fineprint"><p><b>Length and shape change the price.</b> Long and extra long sets start higher and show a <b>+</b>, because the final price depends on how long you go.</p><p><b>Estimates are a starting point.</b> Detailed or complicated designs can cost more. I'll look at your inspo and confirm your exact price by DM before you pay.</p><p><b>Paying:</b> once I confirm your price, send it by Interac e-Transfer to <b>foking.good.nails@gmail.com</b>.</p></div>
-      <div class="card"><h3>the nail card</h3><p>Buy 5 sets and save 10%. Your 10th set is free. Tap a stamp to fill it up.</p><div class="stamps" id="stamps"></div></div>
+      <div class="card"><h3>the nail card</h3><p>Buy 5 sets and save 10%. Your 10th set is free. Millie stamps your card at pickup.</p><div class="stamps" id="stamps"></div><a class="btn btn-white btn-sm" href="#account" style="margin-top:12px">See my nail card</a></div>
     </div>
   </section>
 
@@ -546,6 +574,44 @@ textarea.inp{min-height:84px;resize:vertical}
     </div>
   </section>
 
+  <!-- ACCOUNT -->
+  <section class="view" data-view="account" hidden>
+    <div class="acc">
+      <div class="acc-out" id="accOut">
+        <div class="vhead"><h2>my nail card</h2><p>Make an account to keep track of your nail card stamps and your orders.</p></div>
+        <div class="acc-box">
+          <div class="seg acc-seg" role="tablist" aria-label="Sign in or sign up"><button role="tab" aria-selected="true" aria-pressed="true" data-m="in">Sign in</button><button role="tab" aria-selected="false" aria-pressed="false" data-m="up">Sign up</button></div>
+          <form id="accForm" novalidate>
+            <label class="field acc-up" hidden><b>Your name</b><input class="inp" id="aName" autocomplete="name" maxlength="60"></label>
+            <label class="field acc-up" hidden><b>Instagram</b><small>optional</small><input class="inp" id="aIg" placeholder="@yourname" maxlength="40"></label>
+            <label class="field"><b>Email</b><input class="inp" id="aEmail" type="email" autocomplete="email"></label>
+            <label class="field"><b>Password</b><input class="inp" id="aPass" type="password" autocomplete="current-password" minlength="6"><small class="acc-up" hidden>at least 6 characters</small></label>
+            <p class="err" id="aErr"></p><p class="ok" id="aOk"></p>
+            <button class="btn btn-fill" id="aGo" type="submit">Sign in</button>
+            <button class="copy" id="aForgot" type="button">Forgot your password?</button>
+          </form>
+        </div>
+      </div>
+      <div class="acc-in" id="accIn" hidden>
+        <div class="vhead"><h2 id="hiName">hi!</h2><p>Show this page to Millie at pickup and she'll stamp your card.</p></div>
+        <div class="ncard">
+          <div class="ncard-top"><b>the nail card</b><span>card code <strong id="cardCode"></strong></span></div>
+          <div class="ncard-st" id="myStamps"></div>
+          <p id="cardMsg"></p>
+          <small>Buy 5 sets and save 10%. Your 10th set is free.</small>
+        </div>
+        <div class="myorders"><h3>my orders</h3><div id="myOrders"><p class="muted">No orders yet. Orders you send while signed in show up here.</p></div></div>
+        <div class="admin" id="adminBox" hidden>
+          <h3>stamp nail cards</h3>
+          <p class="muted">Search by name, email, Instagram, card code or order code.</p>
+          <input class="inp" id="adSearch" placeholder="Search customers" autocomplete="off">
+          <div id="adList"></div>
+        </div>
+        <button class="btn btn-line" id="signOut" type="button">Sign out</button>
+      </div>
+    </div>
+  </section>
+
   <!-- CONTACT -->
   <section class="view" data-view="contact" hidden>
     <div class="contact">
@@ -573,6 +639,7 @@ textarea.inp{min-height:84px;resize:vertical}
 <canvas class="bows" id="bows" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -608,7 +675,7 @@ if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
 $$('#hero .ln').forEach((ln,j)=>{const t=ln.textContent;ln.textContent='';[...t].forEach((ch,i)=>{const s=document.createElement('span');s.textContent=ch===' '?' ':ch;s.style.animationDelay=(2.3+j*.3+i*.05)+'s';ln.appendChild(s)})});
 
 /* ---------- tabs / views ---------- */
-const VIEWS=['home','design','sets','prices','order','contact'];let view='';
+const VIEWS=['home','design','sets','prices','order','contact','account'];let view='';
 function moveInd(){const a=$('#tabs a[aria-current="page"]'),ind=$('#ind');if(!a)return;ind.style.left=a.offsetLeft+'px';ind.style.width=a.offsetWidth+'px'}
 let wipeT=0,first=true;
 function stagger(root){root.querySelectorAll('[data-stagger]').forEach(g=>[...g.children].forEach((c,i)=>{c.classList.remove('rise');void c.offsetWidth;c.style.animationDelay=(.08+i*.06)+'s';c.classList.add('rise')}))}
@@ -684,7 +751,7 @@ TYPES.forEach((t,i)=>{const b=document.createElement('button');b.className='tile
 LENS.forEach((l,i)=>{const b=document.createElement('button');b.textContent=l;b.setAttribute('aria-pressed',i===cL);b.onclick=()=>{cL=i;$$('#eLen button').forEach((x,j)=>x.setAttribute('aria-pressed',j===i));calc()};$('#eLen').appendChild(b)});
 $('#cOut').textContent='$10';
 for(let i=1;i<=10;i++){const b=document.createElement('button');b.textContent=i===5?'10% off':i===10?'free!':i;b.setAttribute('aria-label','Stamp '+i);
-  b.onclick=e=>{$$('#stamps button').forEach((x,j)=>x.classList.toggle('on',j<i));if(i===5||i===10)bowBurst(e.clientX,e.clientY,18)};$('#stamps').appendChild(b)}
+  b.tabIndex=-1;b.setAttribute('aria-hidden','true');$('#stamps').appendChild(b)}
 
 /* ---------- 3D studio ---------- */
 const STYLES=[{id:'solid',n:'Solid'},{id:'french',n:'French'},{id:'polka',n:'Polka dots'},{id:'ombre',n:'Ombre'},{id:'stripes',n:'Stripes'},{id:'hearts',n:'Hearts'}];
@@ -892,6 +959,7 @@ $('#sendBtn').onclick=async e=>{const btn=$('#sendBtn'),x=e.clientX,y=e.clientY;
     for(const [i,src] of o.thumb.entries())dt.items.add(await blob(src,'hand-'+(i+1)+'.jpg'));
     const fi=document.createElement('input');fi.type='file';fi.name='attachment';fi.multiple=true;fi.files=dt.files;f.appendChild(fi);
     if(fi.files.length!==dt.files.length)throw 0;
+    if(window.fgnSaveOrder)await window.fgnSaveOrder({code:orderCode,set_type:o.type,shape:o.shape,length:o.length,extras:o.extras.join(', ')||'None',estimate:orderEst()||'TBD',need_by:$('#fDate').value||null});
     try{sessionStorage.setItem('fgnRc',JSON.stringify({img:cardURL,code:orderCode,est:orderEst()}))}catch(e){}
     document.body.appendChild(f);f.submit()}
   catch(err){$('#err4').textContent="Your order didn't send. Try again, or DM me the order card.";btn.disabled=false;btn.textContent='Send my order'}};
@@ -899,6 +967,46 @@ function showRc(r){if(!r||!r.img){$('#rcBox').hidden=true;return}$('#rcImg').src
 function finish(msg,x,y,r){$$('[data-step]').forEach(s=>s.hidden=true);$('#doneMsg').textContent=msg;showRc(r||(cardURL?{img:cardURL,code:orderCode,est:orderEst()}:null));$('#doneBox').hidden=false;$$('#stepnav li').forEach(li=>{li.classList.remove('on');li.classList.add('done')});bowBurst(x||innerWidth/2,y||innerHeight/2,34)}
 $('#again').onclick=()=>{Object.assign(o,{inspo:[],thumb:[],side:'',coin:'',shape:'',length:'',extras:[],type:''});orderCode='';renderT('inspo');renderT('thumb');$$('.opanel .pill').forEach(x=>x.setAttribute('aria-pressed','false'));['#fName','#fIg','#fEmail','#fDate','#fNotes','#fDesign'].forEach(id=>$(id).value='');const b=$('#sendBtn');b.disabled=false;b.textContent='Send my order';go(1)};
 $('#copyIg').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText('@foking.good.nails'):Promise.reject()).then(()=>toast('Copied')).catch(()=>toast('@foking.good.nails'))};
+
+/* ---------- accounts + nail cards (Supabase) ---------- */
+{const SB_URL='https://exeupgnbqonkvcvseqmg.supabase.co',SB_KEY='sb_publishable_rluAQ_DgrbSN16phZasCuQ_gTMgxbmR';
+ const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;let me=null,prof=null,isAdmin=false,mode='in',allCust=[];
+ const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const cardCode=id=>id.replace(/-/g,'').slice(0,6).toUpperCase();
+ function setMode(m){mode=m;$$('.acc-seg button').forEach(b=>{const on=b.dataset.m===m;b.setAttribute('aria-selected',on);b.setAttribute('aria-pressed',on)});$$('.acc-up').forEach(x=>x.hidden=m!=='up');$('#aGo').textContent=m==='up'?'Create my account':'Sign in';$('#aPass').autocomplete=m==='up'?'new-password':'current-password';$('#aForgot').hidden=m==='up';$('#aErr').textContent='';$('#aOk').textContent=''}
+ $$('.acc-seg button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+ function stampsHTML(n){let h='';for(let i=1;i<=10;i++)h+=`<i class="${i<=n?'on':''}" style="animation-delay:${i*.06}s">${i===5?'10%':i===10?'free':i}</i>`;return h}
+ async function load(){if(!sb)return;const {data:{user}}=await sb.auth.getUser();me=user;
+  $('#acctBtn').classList.toggle('on',!!me);$('#acctLbl').textContent=me?'My card':'Sign in';$('#accOut').hidden=!!me;$('#accIn').hidden=!me;if(!me)return;
+  const [{data:p},{data:c},{data:ords},{data:adm}]=await Promise.all([sb.from('profiles').select('*').eq('id',me.id).maybeSingle(),sb.from('nail_cards').select('*').eq('user_id',me.id).maybeSingle(),sb.from('orders').select('code,created_at,estimate,set_type').eq('user_id',me.id).order('created_at',{ascending:false}),sb.rpc('is_admin')]);
+  prof=p;isAdmin=!!adm;const n=c?c.stamps:0;
+  $('#hiName').textContent='hi'+(p&&p.name?' '+p.name.split(' ')[0].toLowerCase():'')+'!';$('#cardCode').textContent=cardCode(me.id);$('#myStamps').innerHTML=stampsHTML(n);
+  $('#cardMsg').textContent=n>=10?'Your next set is free!':n>=5?`You've unlocked 10% off. ${10-n} more for a free set.`:`${n} of 10 stamps. ${5-n} more for 10% off.`;
+  $('#myOrders').innerHTML=ords&&ords.length?ords.map(o=>`<div class="ord"><b>${esc(o.code)}</b><span>${esc(o.set_type||'')}</span><span>${esc(o.estimate||'')}</span><span>${new Date(o.created_at).toLocaleDateString()}</span></div>`).join(''):'<p class="muted">No orders yet. Orders you send while signed in show up here.</p>';
+  if(p){if(!$('#fName').value)$('#fName').value=p.name||'';if(!$('#fEmail').value)$('#fEmail').value=p.email||'';if(!$('#fIg').value)$('#fIg').value=p.instagram||''}
+  $('#adminBox').hidden=!isAdmin;if(isAdmin)loadCust()}
+ async function loadCust(){const [{data:ps},{data:cs},{data:os}]=await Promise.all([sb.from('profiles').select('id,name,email,instagram'),sb.from('nail_cards').select('user_id,stamps,completed'),sb.from('orders').select('user_id,code')]);
+  const cm=Object.fromEntries((cs||[]).map(c=>[c.user_id,c]));allCust=(ps||[]).map(p=>({...p,stamps:cm[p.id]?cm[p.id].stamps:0,completed:cm[p.id]?cm[p.id].completed:0,code:cardCode(p.id),orders:(os||[]).filter(o=>o.user_id===p.id).map(o=>o.code)}));renderCust()}
+ function renderCust(){const q=$('#adSearch').value.trim().toLowerCase();const list=allCust.filter(c=>!q||[c.name,c.email,c.instagram,c.code,...c.orders].some(v=>(v||'').toLowerCase().includes(q))).slice(0,40);
+  $('#adList').innerHTML=list.length?list.map(c=>`<div class="cust" data-id="${c.id}"><div><b>${esc(c.name||'(no name)')}</b><small>${esc(c.email)}${c.instagram?' · '+esc(c.instagram):''} · card ${c.code}${c.completed?' · '+c.completed+' full card'+(c.completed>1?'s':''):''}</small></div><div class="ct"><button data-d="-1" aria-label="Remove a stamp">−</button><span>${c.stamps}/10</span><button class="plus" data-d="1" aria-label="Add a stamp">+</button></div>${c.stamps>=10?'<button class="rs" data-r="1">Free set given, start a new card</button>':''}</div>`).join(''):'<p class="muted">No customers found.</p>'}
+ $('#adSearch').addEventListener('input',renderCust);
+ $('#adList').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('.cust').dataset.id;b.disabled=true;
+  const r=b.dataset.r?await sb.rpc('reset_card',{target:id}):await sb.rpc('add_stamp',{target:id,delta:+b.dataset.d});b.disabled=false;
+  if(r.error){toast("Couldn't update that card");return}const c=allCust.find(x=>x.id===id);c.stamps=r.data.stamps;c.completed=r.data.completed;renderCust();if(+b.dataset.d===1)bowBurst(e.clientX,e.clientY,c.stamps===5||c.stamps===10?24:10);if(id===me.id)load()});
+ $('#accForm').addEventListener('submit',async e=>{e.preventDefault();if(!sb){$('#aErr').textContent="Accounts aren't available right now. Try again later.";return}
+  const email=$('#aEmail').value.trim(),pw=$('#aPass').value;$('#aErr').textContent='';$('#aOk').textContent='';
+  if(!email||!$('#aEmail').checkValidity()){$('#aErr').textContent='Please enter a valid email.';return}if(pw.length<6){$('#aErr').textContent='Your password needs at least 6 characters.';return}
+  const btn=$('#aGo');btn.disabled=true;
+  if(mode==='up'){const name=$('#aName').value.trim();if(!name){$('#aErr').textContent='Please add your name.';btn.disabled=false;return}
+   const {data,error}=await sb.auth.signUp({email,password:pw,options:{data:{name,instagram:$('#aIg').value.trim()},emailRedirectTo:location.origin+'/#account'}});btn.disabled=false;
+   if(error){$('#aErr').textContent=error.message;return}if(data.session){load();toast('Welcome!')}else $('#aOk').textContent='Almost done! Check your email and tap the link to confirm your account.'}
+  else{const {error}=await sb.auth.signInWithPassword({email,password:pw});btn.disabled=false;if(error){$('#aErr').textContent=/confirm/i.test(error.message)?'Please confirm your email first. Check your inbox for the link.':'Wrong email or password.';return}$('#aPass').value='';load()}});
+ $('#aForgot').onclick=async()=>{const email=$('#aEmail').value.trim();if(!email){$('#aErr').textContent='Type your email above first.';return}if(!sb)return;await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/#account'});$('#aOk').textContent='If that email has an account, a reset link is on its way.'};
+ $('#signOut').onclick=async()=>{await sb.auth.signOut();load();toast('Signed out')};
+ if(sb){sb.auth.onAuthStateChange(async(ev)=>{if(ev==='PASSWORD_RECOVERY'){nav('account');setTimeout(async()=>{const pw=window.prompt('Choose a new password (at least 6 characters)');if(pw&&pw.length>=6){const {error}=await sb.auth.updateUser({password:pw});toast(error?"Couldn't change your password":'Password changed')}},300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')load()});load()}
+ else{$('#acctBtn').hidden=true}
+ window.fgnSaveOrder=async row=>{if(!sb||!me)return;try{await sb.from('orders').insert({...row,user_id:me.id})}catch(e){}};
+}
 
 go(1);if(location.hash==='#sent'){show('order');let r=null;try{r=JSON.parse(sessionStorage.getItem('fgnRc')||'null')}catch(e){}finish(DONE_MSG,0,0,r);history.replaceState(null,'',location.pathname+'#order')}else show(location.hash.slice(1)||'home');setTimeout(moveInd,300);
 })();
