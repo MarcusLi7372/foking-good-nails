@@ -208,19 +208,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .acc-seg button{position:relative;z-index:3;color:var(--rasp-2);background:transparent!important;flex:1;border:2px solid transparent!important;transition:color .25s,border-color .25s}
 .acc-seg button[aria-pressed="true"]{border-color:rgba(166,51,106,.55)!important;color:var(--rasp-2);box-shadow:0 1px 0 rgba(255,255,255,.6)}
 .acc-seg button.lit{color:#fff;text-shadow:0 1px 2px rgba(120,20,60,.35)}.acc-seg button.lit[aria-pressed="true"]{border-color:rgba(255,255,255,.9)!important}
-.polish{position:absolute;z-index:1;left:0;top:0;bottom:0;width:calc(var(--fill,0) * 1%);min-width:0;border-radius:999px;overflow:hidden;
-  background:linear-gradient(180deg,#F08CB5 0%,#D9578E 38%,#C13F77 70%,#9E2C62 100%);box-shadow:inset 0 -3px 6px rgba(90,10,45,.25);transition:width .28s cubic-bezier(.25,1.2,.4,1)}
-.polish::before{content:"";position:absolute;left:12px;right:16px;top:4px;height:35%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0))}
-.polish::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 2.6s ease-in-out infinite}
-@keyframes shine{0%{left:-45%}60%,100%{left:110%}}
-.polish b{position:absolute;bottom:-6px;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);animation:bub 2.4s linear infinite}
-@keyframes bub{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:.9}100%{transform:translateY(-44px) scale(1.1);opacity:0}}
-.blob{position:absolute;z-index:2;top:50%;left:calc(var(--fill,0) * 1%);width:26px;height:110%;margin-left:-16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F7A3C4,#C94680 60%,#A6336A);transform:translateY(-50%) scale(var(--bs,0));transition:left .28s cubic-bezier(.25,1.2,.4,1),transform .3s;pointer-events:none}
-.acc-seg.typing .blob{animation:squish .32s ease-out}
-@keyframes squish{30%{transform:translateY(-50%) scale(calc(var(--bs,1)*1.25),calc(var(--bs,1)*.8))}}
-.acc-seg.full .blob{--bs:0!important}
-.acc-seg.full .polish{animation:glow 1s ease-out}@keyframes glow{40%{filter:brightness(1.35) saturate(1.2)}}
-.acc-seg.full .polish::after{animation-duration:1.2s}
+.polish{position:absolute;z-index:1;left:5px;top:5px;bottom:5px;width:calc((100% - 10px) * var(--fill,0) / 100);border-radius:999px;overflow:hidden;
+  background:linear-gradient(180deg,#E9779F 0%,#CC4D82 55%,#B23D72 100%);box-shadow:0 2px 6px -2px rgba(166,51,106,.5);transition:width .3s cubic-bezier(.22,1,.36,1)}
+.polish::before{content:"";position:absolute;left:10px;right:10px;top:3px;height:38%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0))}
+.polish::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-70px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:shine 3s ease-in-out infinite}
+@keyframes shine{0%{left:-70px}55%,100%{left:calc(100% + 10px)}}
+.acc-seg.full .polish{animation:glow .9s ease-out}@keyframes glow{40%{filter:brightness(1.25)}}
 #accForm{display:grid;gap:12px}#accForm .btn{justify-self:start}
 .ok{color:#2E7D5B;font-weight:700;margin:0}.muted{color:var(--muted);margin:0}
 .ncard{background:repeating-linear-gradient(90deg,#F6DDE5 0 14px,#FBEEF2 14px 28px);display:grid;gap:12px}
@@ -608,7 +601,7 @@ textarea.inp{min-height:84px;resize:vertical}
       <div class="acc-out" id="accOut">
         <div class="vhead"><h2>my nail card</h2><p>Make an account to keep track of your nail card stamps and your orders.</p></div>
         <div class="acc-box">
-          <div class="seg acc-seg" id="accSeg" role="tablist" aria-label="Sign in or sign up"><span class="polish" aria-hidden="true"><b style="left:12%;animation-delay:0s"></b><b style="left:35%;animation-delay:.8s"></b><b style="left:58%;animation-delay:1.5s"></b><b style="left:80%;animation-delay:.4s"></b></span><span class="blob" aria-hidden="true"></span><button role="tab" aria-selected="true" aria-pressed="true" data-m="in">Sign in</button><button role="tab" aria-selected="false" aria-pressed="false" data-m="up">Sign up</button></div>
+          <div class="seg acc-seg" id="accSeg" role="tablist" aria-label="Sign in or sign up"><span class="polish" aria-hidden="true"></span><button role="tab" aria-selected="true" aria-pressed="true" data-m="in">Sign in</button><button role="tab" aria-selected="false" aria-pressed="false" data-m="up">Sign up</button></div>
           <form id="accForm" novalidate>
             <label class="field acc-up" hidden><b>Your name</b><input class="inp" id="aName" autocomplete="name" maxlength="60"></label>
             <label class="field acc-up" hidden><b>Instagram</b><small>optional</small><input class="inp" id="aIg" placeholder="@yourname" maxlength="40"></label>
@@ -1006,8 +999,8 @@ $('#copyIg').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText('@f
  function polish(e){const em=v=>{v=v.trim();return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)?1:Math.min(.9,v.length/16)};
   const f=mode==='up'?[[$('#aName').value,v=>Math.min(1,v.trim().length/4)],[$('#aIg').value,v=>Math.min(1,v.trim().length/5)],[$('#aEmail').value,em],[$('#aPass').value,v=>Math.min(1,v.length/6)]]:[[$('#aEmail').value,em],[$('#aPass').value,v=>Math.min(1,v.length/6)]];
   const pct=Math.round(f.reduce((t,[v,fn])=>t+fn(v),0)/f.length*100),seg=$('#accSeg');
-  seg.style.setProperty('--fill',pct);seg.style.setProperty('--bs',pct>0&&pct<100?1:0);const was=seg.classList.contains('full');seg.classList.toggle('full',pct>=100);
-  if(e&&!reduce){seg.classList.remove('typing');void seg.offsetWidth;seg.classList.add('typing')}
+  seg.style.setProperty('--fill',pct);const was=seg.classList.contains('full');seg.classList.toggle('full',pct>=100);
+  
   const sr=seg.getBoundingClientRect();$$('.acc-seg button').forEach(b=>{const r=b.getBoundingClientRect();b.classList.toggle('lit',sr.width&&(r.left+r.width*.72-sr.left)/sr.width*100<pct)});
   if(pct>=100&&!was&&e){bowBurst(sr.right-24,sr.top+sr.height/2,16)}}
  ['#aName','#aIg','#aEmail','#aPass'].forEach(id=>$(id).addEventListener('input',polish));
