@@ -21,6 +21,8 @@ html = f'''<!doctype html>
 {title}
 <meta name="description" content="Custom hand-painted press-on nails from Vaughan, ON. Design your set in 3D and order with your inspo.">
 <link rel="icon" href="{b64(p('logo.webp'))}">
+<script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body style="margin:0">
 {s}
