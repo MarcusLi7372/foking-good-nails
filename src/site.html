@@ -220,6 +220,32 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .cust .ct{display:flex;align-items:center;gap:8px}.cust .ct span{font:700 18px var(--type);color:var(--rasp);min-width:52px;text-align:center}
 .cust button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--rasp);background:#fff;color:var(--rasp);font-size:20px;font-weight:700;cursor:pointer}
 .cust button.plus{background:var(--rasp);color:#fff}.cust .rs{grid-column:1/-1;justify-self:start;width:auto;height:auto;border-radius:999px;padding:6px 12px;font-size:13px}
+/* order status + admin orders + site editor */
+.st{font:700 11px var(--type);text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:999px;background:#F6DDE5;color:var(--rasp-2)}
+.st-confirmed{background:#FFF1C9;color:#8A6200}.st-paid{background:#D8F3E4;color:#1E6B45}.st-cancelled{background:#eee;color:#777}
+.ao-seg{background:var(--rasp);margin-bottom:6px}
+.ao{border-top:1px dashed var(--line);padding:12px 0;display:grid;gap:6px}
+.ao-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ao-top b{font-family:var(--type);color:var(--rasp)}
+.ao small{color:var(--muted);display:block;word-break:break-word}
+.ao-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ao-act input{width:110px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:#fff}
+.ao-act button{border:1.5px solid var(--rasp);background:#fff;color:var(--rasp);border-radius:999px;padding:7px 13px;font-weight:700;font-size:13px}
+.ao-act button.go{background:var(--rasp);color:#fff}.ao-act button.x{border-color:#bbb;color:#888}
+.ao-act button:disabled{opacity:.5;cursor:default}
+.edbtn{position:fixed;z-index:80;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;border:0;border-radius:999px;padding:11px 16px;font-weight:700;font-size:14px;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.edbtn[hidden]{display:none}
+body.editing [data-ek]{outline:2px dashed var(--rasp);outline-offset:3px;border-radius:4px;cursor:text}
+body.editing [data-ek]:focus{outline-style:solid;background:rgba(255,255,255,.6)}
+.edp{position:fixed;z-index:90;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(560px,calc(100% - 20px));max-height:58vh;overflow:auto;background:#fff;border:1.5px solid var(--line);border-radius:20px;box-shadow:0 20px 50px -20px rgba(58,31,40,.5);padding:16px 16px 14px;display:grid;gap:12px}
+.edp[hidden]{display:none}
+.edp h4{margin:0;font-family:var(--brush);font-weight:400;font-size:26px;color:var(--rasp)}
+.edp p{margin:0;font-size:13px;color:var(--muted)}
+.edp .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:10px}
+.edp label{display:grid;gap:4px;font-size:12px;font-weight:700;color:var(--ink)}
+.edp input[type=color]{width:100%;height:38px;border:1.5px solid var(--line);border-radius:10px;padding:2px;background:#fff}
+.edp select,.edp textarea{width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+.edp textarea{min-height:66px;resize:vertical}
+.edp .row2{display:flex;flex-wrap:wrap;gap:8px}
 /* receipt after ordering */
 .rc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:10px;align-items:start}
 .rc-img{width:100%;border-radius:14px;box-shadow:0 14px 30px -16px rgba(58,31,40,.5);animation:rcin .7s cubic-bezier(.2,.9,.2,1.2) both}
@@ -610,6 +636,11 @@ textarea.inp{min-height:84px;resize:vertical}
           <small>Buy 5 sets and save 10%. Your 10th set is free.</small>
         </div>
         <div class="myorders"><h3>my orders</h3><div id="myOrders"><p class="muted">No orders yet. Orders you send while signed in show up here.</p></div></div>
+        <div class="admin" id="adminOrders" hidden>
+          <h3>orders</h3>
+          <div class="seg ao-seg" id="aoSeg" role="group" aria-label="Order status"><button data-f="pending" aria-pressed="true">Pending</button><button data-f="confirmed" aria-pressed="false">Confirmed</button><button data-f="paid" aria-pressed="false">Paid</button><button data-f="all" aria-pressed="false">All</button></div>
+          <div id="aoList"><p class="muted">No orders yet.</p></div>
+        </div>
         <div class="admin" id="adminBox" hidden>
           <h3>stamp nail cards</h3>
           <p class="muted">Search by name, email, Instagram, card code or order code.</p>
@@ -647,6 +678,15 @@ textarea.inp{min-height:84px;resize:vertical}
 </div>
 <div class="wipe" id="wipe" aria-hidden="true"><img src="LOGO_DATA" alt=""></div>
 <canvas class="bows" id="bows" aria-hidden="true"></canvas>
+<button class="edbtn" id="edBtn" type="button" hidden>Edit site</button>
+<div class="edp" id="edP" hidden role="dialog" aria-label="Edit the site">
+  <h4>edit your site</h4>
+  <p>Tap any outlined text on the page to change it. Colours, fonts and your story are below. Nothing changes for customers until you press Save.</p>
+  <div class="g"><label>Main colour<input type="color" id="edC1"></label><label>Dark colour<input type="color" id="edC2"></label><label>Background<input type="color" id="edC3"></label><label>Text colour<input type="color" id="edC4"></label></div>
+  <div class="g"><label>Heading font<select id="edF1"></select></label><label>Body font<select id="edF2"></select></label></div>
+  <label>My story (tab 1)<textarea id="edS0"></textarea></label><label>My mission (tab 2)<textarea id="edS1"></textarea></label><label>Est. 2025 (tab 3)<textarea id="edS2"></textarea></label>
+  <div class="row2"><button class="btn btn-fill btn-sm" id="edSave" type="button">Save</button><button class="btn btn-line btn-sm" id="edCancel" type="button">Cancel</button><button class="btn btn-line btn-sm" id="edReset" type="button">Reset to original</button></div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -725,11 +765,11 @@ addEventListener('keydown',e=>{if($('#lb').hidden)return;if(e.key==='Escape')$('
 $('#lbUse').onclick=async e=>{await addInspoSrc(SETS[lbIdx].img);$('#lb').hidden=true;bowBurst(e.clientX,e.clientY,14);nav('order');go(1);toast('Added to your inspo')};
 
 /* ---------- meet the founder ---------- */
-{const STORY=["Hi, I'm the founder of Foking Good Nails! I've loved doing my nails since I was 7 years old, and what started as a childhood passion has grown into a business.",
+{window.FGN_STORY=window.FGN_STORY||null;const STORY=["Hi, I'm the founder of Foking Good Nails! I've loved doing my nails since I was 7 years old, and what started as a childhood passion has grown into a business.",
  "My mission is to make beautiful, salon-quality nails compact, portable, and affordable, so everyone can enjoy a little luxury wherever they go.",
  "Foking Good Nails, est. 2025. Every set is hand-painted one at a time, made just for you."];
  const FACTS=["I've been doing nails since I was 7.","Foking Good Nails was founded in 2025.","Salon-quality nails you can take anywhere."];
- let ci=0,typeT=0,fi=0;const P=$('#fdP');
+ let ci=0,typeT=0,fi=0;const P=$('#fdP');window.FGN_STORY=STORY;window.fgnRetype=()=>typeIt(STORY[ci]);
  function typeIt(t){clearTimeout(typeT);if(reduce){P.textContent=t;return}let k=0;(function f(){P.innerHTML='';P.textContent=t.slice(0,k);const c=document.createElement('span');c.className='cur';P.appendChild(c);if(k<t.length){k+=2;typeT=setTimeout(f,18)}})()}
  $$('.fd-ch button').forEach(b=>b.onclick=()=>{ci=+b.dataset.c;$$('.fd-ch button').forEach(x=>x.setAttribute('aria-selected',x===b));typeIt(STORY[ci])});
  typeIt(STORY[0]);
@@ -969,7 +1009,7 @@ $('#sendBtn').onclick=async e=>{const btn=$('#sendBtn'),x=e.clientX,y=e.clientY;
     for(const [i,src] of o.thumb.entries())dt.items.add(await blob(src,'hand-'+(i+1)+'.jpg'));
     const fi=document.createElement('input');fi.type='file';fi.name='attachment';fi.multiple=true;fi.files=dt.files;f.appendChild(fi);
     if(fi.files.length!==dt.files.length)throw 0;
-    if(window.fgnSaveOrder)await window.fgnSaveOrder({code:orderCode,set_type:o.type,shape:o.shape,length:o.length,extras:o.extras.join(', ')||'None',estimate:orderEst()||'TBD',need_by:$('#fDate').value||null});
+    if(window.fgnSaveOrder)await window.fgnSaveOrder({code:orderCode,set_type:o.type,shape:o.shape,length:o.length,extras:o.extras.join(', ')||'None',estimate:orderEst()||'TBD',need_by:$('#fDate').value||null,name:$('#fName').value.trim(),email:$('#fEmail').value.trim(),instagram:$('#fIg').value.trim()});
     try{sessionStorage.setItem('fgnRc',JSON.stringify({img:cardURL,code:orderCode,est:orderEst()}))}catch(e){}
     document.body.appendChild(f);f.submit()}
   catch(err){$('#err4').textContent="Your order didn't send. Try again, or DM me the order card.";btn.disabled=false;btn.textContent='Send my order'}};
@@ -982,6 +1022,7 @@ $('#copyIg').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText('@f
 {const SB_URL='https://exeupgnbqonkvcvseqmg.supabase.co',SB_KEY='sb_publishable_rluAQ_DgrbSN16phZasCuQ_gTMgxbmR';
  const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;let me=null,prof=null,isAdmin=false,mode='in',allCust=[];
  const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const ST={pending:'Waiting for Millie',confirmed:'Confirmed, ready to pay',paid:'Paid',cancelled:'Cancelled'};
  const cardCode=id=>id.replace(/-/g,'').slice(0,6).toUpperCase();
  function setMode(m){mode=m;$$('.acc-seg button').forEach(b=>{const on=b.dataset.m===m;b.setAttribute('aria-selected',on);b.setAttribute('aria-pressed',on)});$$('.acc-up').forEach(x=>x.hidden=m!=='up');$('#aGo').textContent=m==='up'?'Create my account':'Sign in';$('#aPass').autocomplete=m==='up'?'new-password':'current-password';$('#aForgot').hidden=m==='up';$('#aErr').textContent='';$('#aOk').textContent=''}
  $$('.acc-seg button').forEach(b=>b.onclick=()=>{setMode(b.dataset.m);polish()});addEventListener('resize',()=>polish());
@@ -995,14 +1036,14 @@ $('#copyIg').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText('@f
  ['#aName','#aIg','#aEmail','#aPass'].forEach(id=>$(id).addEventListener('input',polish));
  function stampsHTML(n){let h='';for(let i=1;i<=10;i++)h+=`<i class="${i<=n?'on':''}" style="animation-delay:${i*.06}s">${i===5?'10%':i===10?'free':i}</i>`;return h}
  async function load(){if(!sb)return;const {data:{user}}=await sb.auth.getUser();me=user;
-  $('#acctBtn').classList.toggle('on',!!me);$('#acctLbl').textContent=me?'My card':'Sign in';$('#accOut').hidden=!!me;$('#accIn').hidden=!me;if(!me)return;
-  const [{data:p},{data:c},{data:ords},{data:adm}]=await Promise.all([sb.from('profiles').select('*').eq('id',me.id).maybeSingle(),sb.from('nail_cards').select('*').eq('user_id',me.id).maybeSingle(),sb.from('orders').select('code,created_at,estimate,set_type').eq('user_id',me.id).order('created_at',{ascending:false}),sb.rpc('is_admin')]);
+  $('#acctBtn').classList.toggle('on',!!me);if(!me){$('#adminOrders').hidden=true;$('#edBtn').hidden=true}$('#acctLbl').textContent=me?'My card':'Sign in';$('#accOut').hidden=!!me;$('#accIn').hidden=!me;if(!me){isAdmin=false;return}
+  const [{data:p},{data:c},{data:ords},{data:adm}]=await Promise.all([sb.from('profiles').select('*').eq('id',me.id).maybeSingle(),sb.from('nail_cards').select('*').eq('user_id',me.id).maybeSingle(),sb.from('orders').select('code,created_at,estimate,set_type,status,final_price').eq('user_id',me.id).order('created_at',{ascending:false}),sb.rpc('is_admin')]);
   prof=p;isAdmin=!!adm;const n=c?c.stamps:0;
   $('#hiName').textContent='hi'+(p&&p.name?' '+p.name.split(' ')[0].toLowerCase():'')+'!';$('#cardCode').textContent=cardCode(me.id);$('#myStamps').innerHTML=stampsHTML(n);
   $('#cardMsg').textContent=n>=10?'Your next set is free!':n>=5?`You've unlocked 10% off. ${10-n} more for a free set.`:`${n} of 10 stamps. ${5-n} more for 10% off.`;
-  $('#myOrders').innerHTML=ords&&ords.length?ords.map(o=>`<div class="ord"><b>${esc(o.code)}</b><span>${esc(o.set_type||'')}</span><span>${esc(o.estimate||'')}</span><span>${new Date(o.created_at).toLocaleDateString()}</span></div>`).join(''):'<p class="muted">No orders yet. Orders you send while signed in show up here.</p>';
+  $('#myOrders').innerHTML=ords&&ords.length?ords.map(o=>`<div class="ord"><b>${esc(o.code)}</b><span>${esc(o.set_type||'')}</span><span>${o.final_price!=null?'$'+(+o.final_price).toFixed(2):esc(o.estimate||'')}</span><span class="st st-${o.status}">${ST[o.status]||o.status}</span></div>`).join(''):'<p class="muted">No orders yet. Orders you send while signed in show up here.</p>';
   if(p){if(!$('#fName').value)$('#fName').value=p.name||'';if(!$('#fEmail').value)$('#fEmail').value=p.email||'';if(!$('#fIg').value)$('#fIg').value=p.instagram||''}
-  $('#adminBox').hidden=!isAdmin;if(isAdmin)loadCust()}
+  $('#adminBox').hidden=!isAdmin;$('#adminOrders').hidden=!isAdmin;$('#edBtn').hidden=!isAdmin||document.body.classList.contains('editing');if(isAdmin){loadCust();loadOrders()}}
  async function loadCust(){const [{data:ps},{data:cs},{data:os}]=await Promise.all([sb.from('profiles').select('id,name,email,instagram'),sb.from('nail_cards').select('user_id,stamps,completed'),sb.from('orders').select('user_id,code')]);
   const cm=Object.fromEntries((cs||[]).map(c=>[c.user_id,c]));allCust=(ps||[]).map(p=>({...p,stamps:cm[p.id]?cm[p.id].stamps:0,completed:cm[p.id]?cm[p.id].completed:0,code:cardCode(p.id),orders:(os||[]).filter(o=>o.user_id===p.id).map(o=>o.code)}));renderCust()}
  function renderCust(){const q=$('#adSearch').value.trim().toLowerCase();const list=allCust.filter(c=>!q||[c.name,c.email,c.instagram,c.code,...c.orders].some(v=>(v||'').toLowerCase().includes(q))).slice(0,40);
@@ -1023,7 +1064,55 @@ $('#copyIg').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText('@f
  $('#signOut').onclick=async()=>{await sb.auth.signOut();load();toast('Signed out')};
  if(sb){sb.auth.onAuthStateChange(async(ev)=>{if(ev==='PASSWORD_RECOVERY'){nav('account');setTimeout(async()=>{const pw=window.prompt('Choose a new password (at least 6 characters)');if(pw&&pw.length>=6){const {error}=await sb.auth.updateUser({password:pw});toast(error?"Couldn't change your password":'Password changed')}},300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')load()});load()}
  else{$('#acctBtn').hidden=true}
- window.fgnSaveOrder=async row=>{if(!sb||!me)return;try{await sb.from('orders').insert({...row,user_id:me.id})}catch(e){}};
+ /* ----- Millie: orders ----- */
+ let aoFilter='pending',aoAll=[];
+ async function loadOrders(){const {data}=await sb.from('orders').select('*').order('created_at',{ascending:false}).limit(200);aoAll=data||[];renderOrders()}
+ function renderOrders(){const L=aoAll.filter(o=>aoFilter==='all'||o.status===aoFilter);
+  $('#aoList').innerHTML=L.length?L.map(o=>`<div class="ao" data-id="${o.id}"><div class="ao-top"><b>${esc(o.code)}</b><span class="st st-${o.status}">${o.status}</span><span>${esc(o.name||'(no name)')}</span></div>
+   <small>${esc(o.set_type||'')} · ${esc(o.shape||'')} · ${esc(o.length||'')}${o.extras&&o.extras!=='None'?' · '+esc(o.extras):''} · estimate ${esc(o.estimate||'TBD')}${o.final_price!=null?' · final $'+(+o.final_price).toFixed(2):''}</small>
+   <small>${esc(o.email||'')}${o.instagram?' · '+esc(o.instagram):''}${o.need_by?' · need by '+esc(o.need_by):''} · ${new Date(o.created_at).toLocaleDateString()}${o.user_id?'':' · guest (no account)'}</small>
+   <div class="ao-act">${o.status==='pending'?`<input type="number" min="0" step="1" placeholder="Final $" aria-label="Final price" value="${o.final_price??''}"><button class="go" data-a="confirmed">Confirm</button><button class="x" data-a="cancelled">Cancel</button>`:''}
+   ${o.status==='confirmed'?`<button class="go" data-a="paid">Mark paid</button><button data-a="pending">Back to pending</button><button class="x" data-a="cancelled">Cancel</button>`:''}
+   ${o.status==='paid'?(o.stamped?'<button disabled>Stamp given</button>':o.user_id?'<button class="go" data-a="stamp">Give stamp</button>':'<button disabled>Guest, no card to stamp</button>'):''}
+   ${o.status==='cancelled'?'<button data-a="pending">Restore</button>':''}</div></div>`).join(''):'<p class="muted">Nothing here.</p>'}
+ $('#aoSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;aoFilter=b.dataset.f;$$('#aoSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderOrders()});
+ $('#aoList').addEventListener('click',async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const card=b.closest('.ao'),id=+card.dataset.id,a=b.dataset.a;b.disabled=true;let r;
+  if(a==='stamp')r=await sb.rpc('stamp_order',{p_id:id});
+  else{const inp=card.querySelector('input');const price=inp&&inp.value!==''?+inp.value:null;if(a==='confirmed'&&price==null){toast('Add the final price first');b.disabled=false;return}r=await sb.rpc('admin_update_order',{p_id:id,p_status:a,p_price:price})}
+  b.disabled=false;if(r.error){toast("Couldn't update that order");return}const i=aoAll.findIndex(o=>o.id===id);if(i>=0)aoAll[i]=r.data;renderOrders();
+  if(a==='stamp'){bowBurst(e.clientX,e.clientY,16);toast('Stamp added');loadCust()}else toast(a==='confirmed'?'Order confirmed':a==='paid'?'Marked as paid':'Updated')});
+
+ /* ----- Millie: site editor ----- */
+ const HFONTS=['Caveat Brush','Pacifico','Dancing Script','Lobster','Fredoka','Baloo 2','Playfair Display','Shrikhand'],BFONTS=['DM Sans','Poppins','Nunito','Quicksand','Inter','Lora','Work Sans'];
+ const DEF={rasp:'#CC4D82',rasp2:'#A6336A',paper:'#FBEEF2',ink:'#3A1F28'};
+ const EDSEL='.view .vhead h2,.view .vhead p,.view .lead,.kick,.rule b,.rule p,.fineprint p,.pfoot .card h3,.pfoot .card > p,.contact .ig h2,.contact .ig > p,.olside h2,.olside > p,[data-step] > h3,.fd-k,.fd-h,.quick a b,.quick a span';
+ let S={theme:null,fonts:null,story:null,text:{}},orig=null;
+ const loadFont=f=>{if(!f||document.getElementById('gf-'+f))return;const l=document.createElement('link');l.id='gf-'+f;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(f).replace(/%20/g,'+')+':wght@400;700&display=swap';document.head.appendChild(l)};
+ function tagEditable(){const els=[...document.querySelectorAll(EDSEL)];els.forEach((el,i)=>{if(!el.dataset.ek){el.dataset.ek='e'+i;el.dataset.eo=el.textContent.trim()}});return els}
+ function applySettings(){const r=document.documentElement.style,t=S.theme||{},f=S.fonts||{};
+  if(t.rasp)r.setProperty('--rasp',t.rasp);if(t.rasp2)r.setProperty('--rasp-2',t.rasp2);if(t.paper)r.setProperty('--paper',t.paper);if(t.ink)r.setProperty('--ink',t.ink);
+  if(f.head&&f.head!=='Caveat Brush'){loadFont(f.head);r.setProperty('--brush',`"${f.head}","Caveat Brush",cursive`)}if(f.body&&f.body!=='DM Sans'){loadFont(f.body);r.setProperty('--body',`"${f.body}","DM Sans",system-ui,sans-serif`)}
+  if(Array.isArray(S.story)&&window.FGN_STORY){S.story.forEach((x,i)=>{if(x&&x.trim())window.FGN_STORY[i]=x});window.fgnRetype&&window.fgnRetype()}
+  tagEditable().forEach(el=>{const v=S.text[el.dataset.ek];if(v&&v.o===el.dataset.eo&&v.t!==el.textContent.trim())el.textContent=v.t})}
+ async function loadSettings(){if(!sb)return;const {data}=await sb.from('site_settings').select('key,value');(data||[]).forEach(r=>{if(r.key==='text')S.text=r.value||{};else S[r.key]=r.value});applySettings()}
+ loadSettings();
+ HFONTS.forEach(f=>$('#edF1').add(new Option(f,f)));BFONTS.forEach(f=>$('#edF2').add(new Option(f,f)));
+ function openEditor(){orig={theme:{...(S.theme||{})},fonts:{...(S.fonts||{})},story:S.story?[...S.story]:null,text:{...S.text}};const t={...DEF,...(S.theme||{})};
+  $('#edC1').value=t.rasp;$('#edC2').value=t.rasp2;$('#edC3').value=t.paper;$('#edC4').value=t.ink;$('#edF1').value=(S.fonts||{}).head||'Caveat Brush';$('#edF2').value=(S.fonts||{}).body||'DM Sans';
+  const st=window.FGN_STORY||[];[0,1,2].forEach(i=>$('#edS'+i).value=(S.story&&S.story[i])||st[i]||'');
+  tagEditable().forEach(el=>{el.setAttribute('contenteditable','plaintext-only');if(el.contentEditable!=='plaintext-only')el.setAttribute('contenteditable','true');el.setAttribute('spellcheck','true')});document.body.classList.add('editing');$('#edP').hidden=false;$('#edBtn').hidden=true}
+ function closeEditor(){document.querySelectorAll('[data-ek]').forEach(el=>el.removeAttribute('contenteditable'));document.body.classList.remove('editing');$('#edP').hidden=true;$('#edBtn').hidden=!isAdmin}
+ const live=()=>{S.theme={rasp:$('#edC1').value,rasp2:$('#edC2').value,paper:$('#edC3').value,ink:$('#edC4').value};S.fonts={head:$('#edF1').value,body:$('#edF2').value};applySettings()};
+ ['#edC1','#edC2','#edC3','#edC4','#edF1','#edF2'].forEach(id=>$(id).addEventListener('input',live));
+ ['#edS0','#edS1','#edS2'].forEach((id,i)=>$(id).addEventListener('input',()=>{S.story=[0,1,2].map(j=>$('#edS'+j).value);applySettings()}));
+ $('#edBtn').onclick=openEditor;
+ $('#edCancel').onclick=()=>{S={...S,...orig,text:orig.text};location.reload()};
+ $('#edSave').onclick=async()=>{const text={...S.text};document.querySelectorAll('[data-ek]').forEach(el=>{const now=el.textContent.trim();if(now!==el.dataset.eo)text[el.dataset.ek]={o:el.dataset.eo,t:now};else delete text[el.dataset.ek]});S.text=text;
+  const rows=[{key:'theme',value:S.theme||DEF},{key:'fonts',value:S.fonts||{head:'Caveat Brush',body:'DM Sans'}},{key:'story',value:S.story||window.FGN_STORY||[]},{key:'text',value:text}].map(r=>({...r,updated_at:new Date().toISOString()}));
+  const {error}=await sb.from('site_settings').upsert(rows);if(error){toast("Couldn't save. Try again.");return}toast('Saved! Customers see it now.');closeEditor()};
+ $('#edReset').onclick=async()=>{if(!$('#edReset').dataset.sure){$('#edReset').dataset.sure=1;$('#edReset').textContent='Tap again to reset everything';setTimeout(()=>{delete $('#edReset').dataset.sure;$('#edReset').textContent='Reset to original'},4000);return}
+  const {error}=await sb.from('site_settings').delete().in('key',['theme','fonts','story','text']);if(error){toast("Couldn't reset");return}location.reload()};
+ window.fgnSaveOrder=async row=>{if(!sb)return;try{await sb.rpc('submit_order',{p_code:row.code,p_set_type:row.set_type,p_shape:row.shape,p_length:row.length,p_extras:row.extras,p_estimate:row.estimate,p_need_by:row.need_by,p_name:row.name,p_email:row.email,p_instagram:row.instagram})}catch(e){}};
 }
 
 go(1);if(location.hash==='#sent'){show('order');let r=null;try{r=JSON.parse(sessionStorage.getItem('fgnRc')||'null')}catch(e){}finish(DONE_MSG,0,0,r);history.replaceState(null,'',location.pathname+'#order')}else show(location.hash.slice(1)||'home');setTimeout(moveInd,300);
