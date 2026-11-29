@@ -232,7 +232,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ao-act button{border:1.5px solid var(--rasp);background:#fff;color:var(--rasp);border-radius:999px;padding:7px 13px;font-weight:700;font-size:13px}
 .ao-act button.go{background:var(--rasp);color:#fff}.ao-act button.x{border-color:#bbb;color:#888}
 .ao-act button:disabled{opacity:.5;cursor:default}
-.edbtn{position:fixed;z-index:80;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;border:0;border-radius:999px;padding:11px 16px;font-weight:700;font-size:14px;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.adbar{position:fixed;z-index:80;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100% - 28px)}.adbar[hidden]{display:none}
+.edbtn.alt{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+body.ascust #edBtn,body.ascust #adminOrders,body.ascust #adminBox{display:none!important}body.ascust .edbtn.alt{background:var(--rasp);color:#fff;border-color:var(--rasp)}
+body.ascust::after{content:"Customer view";position:fixed;z-index:79;top:calc(74px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--rasp);color:#fff;font:700 12px var(--type);letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px;pointer-events:none}
+.edbtn{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:11px 16px;font-weight:700;font-size:14px;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
 .edbtn[hidden]{display:none}
 body.editing [data-ek]{outline:2px dashed var(--rasp);outline-offset:3px;border-radius:4px;cursor:text}
 body.editing [data-ek]:focus{outline-style:solid;background:rgba(255,255,255,.6)}
@@ -678,7 +682,7 @@ textarea.inp{min-height:84px;resize:vertical}
 </div>
 <div class="wipe" id="wipe" aria-hidden="true"><img src="LOGO_DATA" alt=""></div>
 <canvas class="bows" id="bows" aria-hidden="true"></canvas>
-<button class="edbtn" id="edBtn" type="button" hidden>Edit site</button>
+<div class="adbar" id="adBar" hidden><button class="edbtn" id="edBtn" type="button">Edit site</button><button class="edbtn alt" id="cvBtn" type="button" aria-pressed="false">View as customer</button></div>
 <div class="edp" id="edP" hidden role="dialog" aria-label="Edit the site">
   <h4>edit your site</h4>
   <p>Tap any outlined text on the page to change it. Colours, fonts and your story are below. Nothing changes for customers until you press Save.</p>
@@ -1036,14 +1040,14 @@ $('#copyIg').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText('@f
  ['#aName','#aIg','#aEmail','#aPass'].forEach(id=>$(id).addEventListener('input',polish));
  function stampsHTML(n){let h='';for(let i=1;i<=10;i++)h+=`<i class="${i<=n?'on':''}" style="animation-delay:${i*.06}s">${i===5?'10%':i===10?'free':i}</i>`;return h}
  async function load(){if(!sb)return;const {data:{user}}=await sb.auth.getUser();me=user;
-  $('#acctBtn').classList.toggle('on',!!me);if(!me){$('#adminOrders').hidden=true;$('#edBtn').hidden=true}$('#acctLbl').textContent=me?'My card':'Sign in';$('#accOut').hidden=!!me;$('#accIn').hidden=!me;if(!me){isAdmin=false;return}
+  $('#acctBtn').classList.toggle('on',!!me);if(!me){$('#adminOrders').hidden=true;$('#adBar').hidden=true;document.body.classList.remove('ascust')}$('#acctLbl').textContent=me?'My card':'Sign in';$('#accOut').hidden=!!me;$('#accIn').hidden=!me;if(!me){isAdmin=false;return}
   const [{data:p},{data:c},{data:ords},{data:adm}]=await Promise.all([sb.from('profiles').select('*').eq('id',me.id).maybeSingle(),sb.from('nail_cards').select('*').eq('user_id',me.id).maybeSingle(),sb.from('orders').select('code,created_at,estimate,set_type,status,final_price').eq('user_id',me.id).order('created_at',{ascending:false}),sb.rpc('is_admin')]);
   prof=p;isAdmin=!!adm;const n=c?c.stamps:0;
   $('#hiName').textContent='hi'+(p&&p.name?' '+p.name.split(' ')[0].toLowerCase():'')+'!';$('#cardCode').textContent=cardCode(me.id);$('#myStamps').innerHTML=stampsHTML(n);
   $('#cardMsg').textContent=n>=10?'Your next set is free!':n>=5?`You've unlocked 10% off. ${10-n} more for a free set.`:`${n} of 10 stamps. ${5-n} more for 10% off.`;
   $('#myOrders').innerHTML=ords&&ords.length?ords.map(o=>`<div class="ord"><b>${esc(o.code)}</b><span>${esc(o.set_type||'')}</span><span>${o.final_price!=null?'$'+(+o.final_price).toFixed(2):esc(o.estimate||'')}</span><span class="st st-${o.status}">${ST[o.status]||o.status}</span></div>`).join(''):'<p class="muted">No orders yet. Orders you send while signed in show up here.</p>';
   if(p){if(!$('#fName').value)$('#fName').value=p.name||'';if(!$('#fEmail').value)$('#fEmail').value=p.email||'';if(!$('#fIg').value)$('#fIg').value=p.instagram||''}
-  $('#adminBox').hidden=!isAdmin;$('#adminOrders').hidden=!isAdmin;$('#edBtn').hidden=!isAdmin||document.body.classList.contains('editing');if(isAdmin){loadCust();loadOrders()}}
+  $('#adminBox').hidden=!isAdmin;$('#adminOrders').hidden=!isAdmin;$('#adBar').hidden=!isAdmin||document.body.classList.contains('editing');if(isAdmin){loadCust();loadOrders()}}
  async function loadCust(){const [{data:ps},{data:cs},{data:os}]=await Promise.all([sb.from('profiles').select('id,name,email,instagram'),sb.from('nail_cards').select('user_id,stamps,completed'),sb.from('orders').select('user_id,code')]);
   const cm=Object.fromEntries((cs||[]).map(c=>[c.user_id,c]));allCust=(ps||[]).map(p=>({...p,stamps:cm[p.id]?cm[p.id].stamps:0,completed:cm[p.id]?cm[p.id].completed:0,code:cardCode(p.id),orders:(os||[]).filter(o=>o.user_id===p.id).map(o=>o.code)}));renderCust()}
  function renderCust(){const q=$('#adSearch').value.trim().toLowerCase();const list=allCust.filter(c=>!q||[c.name,c.email,c.instagram,c.code,...c.orders].some(v=>(v||'').toLowerCase().includes(q))).slice(0,40);
@@ -1100,12 +1104,15 @@ $('#copyIg').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText('@f
  function openEditor(){orig={theme:{...(S.theme||{})},fonts:{...(S.fonts||{})},story:S.story?[...S.story]:null,text:{...S.text}};const t={...DEF,...(S.theme||{})};
   $('#edC1').value=t.rasp;$('#edC2').value=t.rasp2;$('#edC3').value=t.paper;$('#edC4').value=t.ink;$('#edF1').value=(S.fonts||{}).head||'Caveat Brush';$('#edF2').value=(S.fonts||{}).body||'DM Sans';
   const st=window.FGN_STORY||[];[0,1,2].forEach(i=>$('#edS'+i).value=(S.story&&S.story[i])||st[i]||'');
-  tagEditable().forEach(el=>{el.setAttribute('contenteditable','plaintext-only');if(el.contentEditable!=='plaintext-only')el.setAttribute('contenteditable','true');el.setAttribute('spellcheck','true')});document.body.classList.add('editing');$('#edP').hidden=false;$('#edBtn').hidden=true}
- function closeEditor(){document.querySelectorAll('[data-ek]').forEach(el=>el.removeAttribute('contenteditable'));document.body.classList.remove('editing');$('#edP').hidden=true;$('#edBtn').hidden=!isAdmin}
+  tagEditable().forEach(el=>{el.setAttribute('contenteditable','plaintext-only');if(el.contentEditable!=='plaintext-only')el.setAttribute('contenteditable','true');el.setAttribute('spellcheck','true')});document.body.classList.add('editing');$('#edP').hidden=false;$('#adBar').hidden=true}
+ function closeEditor(){document.querySelectorAll('[data-ek]').forEach(el=>el.removeAttribute('contenteditable'));document.body.classList.remove('editing');$('#edP').hidden=true;$('#adBar').hidden=!isAdmin}
  const live=()=>{S.theme={rasp:$('#edC1').value,rasp2:$('#edC2').value,paper:$('#edC3').value,ink:$('#edC4').value};S.fonts={head:$('#edF1').value,body:$('#edF2').value};applySettings()};
  ['#edC1','#edC2','#edC3','#edC4','#edF1','#edF2'].forEach(id=>$(id).addEventListener('input',live));
  ['#edS0','#edS1','#edS2'].forEach((id,i)=>$(id).addEventListener('input',()=>{S.story=[0,1,2].map(j=>$('#edS'+j).value);applySettings()}));
  $('#edBtn').onclick=openEditor;
+ const setCust=on=>{document.body.classList.toggle('ascust',on);$('#cvBtn').textContent=on?'Back to admin view':'View as customer';$('#cvBtn').setAttribute('aria-pressed',on);try{sessionStorage.setItem('fgnCust',on?'1':'')}catch(e){}};
+ $('#cvBtn').onclick=()=>{const on=!document.body.classList.contains('ascust');setCust(on);toast(on?'Showing the site the way customers see it':'Admin tools are back')};
+ try{if(sessionStorage.getItem('fgnCust'))setCust(true)}catch(e){}
  $('#edCancel').onclick=()=>{S={...S,...orig,text:orig.text};location.reload()};
  $('#edSave').onclick=async()=>{const text={...S.text};document.querySelectorAll('[data-ek]').forEach(el=>{const now=el.textContent.trim();if(now!==el.dataset.eo)text[el.dataset.ek]={o:el.dataset.eo,t:now};else delete text[el.dataset.ek]});S.text=text;
   const rows=[{key:'theme',value:S.theme||DEF},{key:'fonts',value:S.fonts||{head:'Caveat Brush',body:'DM Sans'}},{key:'story',value:S.story||window.FGN_STORY||[]},{key:'text',value:text}].map(r=>({...r,updated_at:new Date().toISOString()}));
