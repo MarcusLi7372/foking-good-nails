@@ -450,8 +450,12 @@ textarea.inp{min-height:84px;resize:vertical}
 .ad-b{border:1.5px solid var(--rasp);background:var(--rasp);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
 .ad-b[aria-pressed=true]{background:#fff;color:var(--rasp)}.ad-b u{margin-left:6px;font-size:12px;opacity:.8}
 @media(max-width:480px){.ad-it{grid-template-columns:44px 1fr auto}.ad-ic{width:44px;height:44px}.ad-b{grid-column:2/-1;justify-self:start}}
-.promo-tag{display:block;font-family:var(--type);font-size:11.5px;background:#fff;color:var(--rasp);border-radius:999px;padding:2px 10px;margin-top:4px;text-align:center}
+.promo-tag{display:inline-block;font-family:var(--type);font-size:11.5px;background:#fff;color:var(--rasp);border-radius:999px;padding:3px 12px;text-align:center;position:relative}.promo-tag[hidden]{display:none}
 .addons{margin:0 0 16px}
+.estim .was{font-family:var(--brush);font-size:26px;opacity:.7;text-decoration-thickness:2px;align-self:center}
+@media(min-width:761px){.estim .promo-tag{position:absolute;top:10px;right:24px;z-index:1}.estim{padding-top:26px}}
+.tile .pr s{display:block;font-size:.55em;opacity:.55;line-height:1;text-decoration-thickness:2px}
+@media(max-width:760px){.estim{grid-template-areas:"n a b" "t t t" "s s s"}.estim .promo-tag{grid-area:t;justify-self:start;margin:0}.estim .was{font-size:18px}}
 </style>
 
 <div class="loader" id="loader" role="status" aria-label="Loading Foking Good Nails">
@@ -569,7 +573,8 @@ textarea.inp{min-height:84px;resize:vertical}
     <div class="estim" aria-live="polite">
       <div class="chosen"><span class="lbl">your set</span><span id="eName">Plain colour</span></div>
       <div><span class="lbl" style="margin-bottom:4px">length</span><div class="seg" id="eLen" role="group" aria-label="Length"></div></div>
-      <div class="amt"><span class="lbl">starts at</span><b id="cOut">$10</b><span class="promo-tag" id="promoTag" hidden>10% off at checkout until Dec 20</span></div>
+      <div class="amt"><span class="lbl">starts at</span><s class="was" id="cWas" hidden></s><b id="cOut">$10</b></div>
+      <span class="promo-tag" id="promoTag" hidden>10% off until Dec 20</span>
       <a class="btn btn-white" href="#order">Order</a>
     </div>
     <div class="incl" id="incl">
@@ -880,15 +885,21 @@ function pills(el,list,get,set,label){list.forEach((v,i)=>{const b=document.crea
 function priceFor(ti,li){const t=TYPES[ti];let lo=t[1],hi=t[2];if(li>=2){lo+=li===3?10:5;return[lo,-1]}return[lo,hi]}
 function range(){return priceFor(cT,cL)}
 const fmt=(lo,hi)=>hi<0?'$'+lo+'+':lo===hi?'$'+lo:'$'+lo+'–'+hi;
-function countTo(el,from,to,ms){if(reduce){el.textContent=fmt(to[0],to[1]);return}const t0=performance.now();
+/* Promo: 10% off nail orders, Dec 1-20 2026 (Toronto time). */
+const PROMO_FROM='2026-12-01',PROMO_TO='2026-12-20';
+const todayTO=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const promoOn=()=>{const d=todayTO();return d>=PROMO_FROM&&d<=PROMO_TO};
+const P10=n=>Math.round(n*.9*2)/2,m2=n=>n%1?n.toFixed(2):n,fmtP=(lo,hi)=>hi<0?'$'+m2(lo)+'+':lo===hi?'$'+m2(lo):'$'+m2(lo)+'–'+m2(hi);
+function showWas(to){const w=$('#cWas');if(!w)return;const on=promoOn();w.hidden=!on;if(on)w.textContent=fmt(to[0],to[1])}
+function countTo(el,from,to,ms){const on=promoOn();if(el.id==='cOut')showWas(to);if(on&&el.id==='cOut'){el.textContent=fmtP(P10(to[0]),to[1]<0?-1:P10(to[1]));return}if(reduce){el.textContent=fmt(to[0],to[1]);return}const t0=performance.now();
   (function f(now){const k=Math.min(1,(now-t0)/ms),e=1-Math.pow(1-k,3),lo=Math.round(from[0]+(to[0]-from[0])*e),hi=to[1]<0?-1:Math.round((from[1]<0?to[1]:from[1])+(to[1]-(from[1]<0?to[1]:from[1]))*e);el.textContent=fmt(lo,hi);if(k<1)requestAnimationFrame(f)})(t0)}
 function calc(){const r=range();countTo($('#cOut'),shown,r,520);shown=r;$('#eName').textContent=TYPES[cT][0];
   $('#cOut').animate&&!reduce&&$('#cOut').animate([{transform:'scale(1.18)'},{transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.9,.2,1.4)'})}
 TYPES.forEach((t,i)=>{const b=document.createElement('button');b.className='tile';b.setAttribute('aria-pressed',i===cT);
-  b.innerHTML=`<i class="nl ${t[4]}" aria-hidden="true"></i><span><span class="nm">${t[0]}</span><small>${t[3]}</small></span><span class="pr">${fmt(t[1],t[2]).replace('–','-')}</span>`;
+  b.innerHTML=`<i class="nl ${t[4]}" aria-hidden="true"></i><span><span class="nm">${t[0]}</span><small>${t[3]}</small></span><span class="pr">${(promoOn())?`<s>${fmt(t[1],t[2]).replace('–','-')}</s>${fmtP(P10(t[1]),P10(t[2])).replace('–','-')}`:fmt(t[1],t[2]).replace('–','-')}</span>`;
   b.onclick=()=>{cT=i;$$('.tile').forEach((x,j)=>x.setAttribute('aria-pressed',j===i));calc()};$(i<3?'#tilesA':'#tilesB').appendChild(b)});
 LENS.forEach((l,i)=>{const b=document.createElement('button');b.textContent=l;b.setAttribute('aria-pressed',i===cL);b.onclick=()=>{cL=i;$$('#eLen button').forEach((x,j)=>x.setAttribute('aria-pressed',j===i));calc()};$('#eLen').appendChild(b)});
-$('#cOut').textContent='$10';
+$('#cOut').textContent='$10';if(promoOn()){$('#cOut').textContent='$9';showWas([10,10])}
 for(let i=1;i<=10;i++){const b=document.createElement('button');b.textContent=i===5?'10% off':i===10?'free!':i;b.setAttribute('aria-label','Stamp '+i);
   b.tabIndex=-1;b.setAttribute('aria-hidden','true');$('#stamps').appendChild(b)}
 
@@ -1052,9 +1063,6 @@ let cardURL='',orderCode='';
 const DM_URL='https://ig.me/m/foking.good.nails';
 function newCode(){const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c='';const r=crypto.getRandomValues(new Uint8Array(5));r.forEach(x=>c+=a[x%a.length]);return 'FGN-'+c}
 /* Promo: 10% off nail orders, Dec 1-20 2026 (Toronto time). Add-ons are extra and not discounted. */
-const PROMO_FROM='2026-12-01',PROMO_TO='2026-12-20';
-const todayTO=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-const promoOn=()=>{const d=todayTO();return d>=PROMO_FROM&&d<=PROMO_TO};
 const ADDONS=[{id:'glue',n:'Nail glue',p:1,d:'An extra bottle'},{id:'tabs',n:'Sticky tabs',p:1,d:'No-glue sticky tabs'},{id:'bag',n:'Nail prep bag',p:5,d:'A cute bag for your kit'}];
 const addOns=new Set();const addSum=()=>[...addOns].reduce((a,id)=>a+ADDONS.find(x=>x.id===id).p,0);
 const money=n=>'$'+(n%1?n.toFixed(2):n);
