@@ -456,6 +456,8 @@ textarea.inp{min-height:84px;resize:vertical}
 @media(min-width:761px){.estim .promo-tag{position:absolute;top:10px;right:24px;z-index:1}.estim{padding-top:26px}}
 .tile .pr s{display:block;font-size:.55em;opacity:.55;line-height:1;text-decoration-thickness:2px}
 @media(max-width:760px){.estim{grid-template-areas:"n a b" "t t t" "s s s"}.estim .promo-tag{grid-area:t;justify-self:start;margin:0}.estim .was{font-size:18px}}
+.trail-img{position:fixed;z-index:5;width:120px;height:150px;object-fit:cover;border-radius:18px;border:3px solid #fff;box-shadow:0 14px 30px -12px rgba(204,77,130,.55);pointer-events:none;translate:-50% -50%;animation:trailIn .9s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes trailIn{0%{opacity:0;transform:scale(.6) rotate(var(--r))}15%{opacity:1;transform:scale(1) rotate(var(--r))}70%{opacity:1}100%{opacity:0;transform:scale(.85) rotate(var(--r)) translateY(18px)}}
 </style>
 
 <div class="loader" id="loader" role="status" aria-label="Loading Foking Good Nails">
@@ -515,7 +517,7 @@ textarea.inp{min-height:84px;resize:vertical}
         <div class="fd-paint" id="fdPaint" aria-hidden="true"></div>
       </div>
     </div>
-    <div class="home">
+    <div class="home" id="homeTrail">
       <div>
         <div class="kick">press-on nails · Vaughan, ON</div>
         <h1 id="hero"><span class="ln">foking</span><span class="ln">good nails</span></h1>
@@ -844,6 +846,12 @@ const SETS=[
  {img:'PH_plaid-french',t:'plaid french',s:'Simple design',c:'simple',p:'Square french tips with two plaid accents.'},
  {img:'PH_bow-french',t:'bow french',s:'Design with charms',c:'charms',p:'Long square french with little white bows.'}
 ];
+/* Image trail: moving the mouse over the home section drops nail-set photos behind the cursor (desktop only) */
+(()=>{const zone=document.getElementById('homeTrail');if(!zone||!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const srcs=SETS.map(x=>x.img);if(!srcs.length)return;let k=0,lx=-999,ly=-999,live=0;
+ zone.addEventListener('pointermove',e=>{if(e.target.closest('a,button,input'))return;const dx=e.clientX-lx,dy=e.clientY-ly;if(dx*dx+dy*dy<90*90||live>7)return;lx=e.clientX;ly=e.clientY;
+  const im=new Image();im.src=srcs[k++%srcs.length];im.className='trail-img';im.alt='';im.style.left=e.clientX+'px';im.style.top=e.clientY+'px';im.style.setProperty('--r',(Math.random()*16-8).toFixed(1)+'deg');
+  document.body.appendChild(im);live++;setTimeout(()=>{im.remove();live--},950)});})();
 const FILT=[['all','All'],['simple','Simple'],['design','Design'],['charms','With charms'],['custom','Customized']];let filt='all',lbIdx=0;
 FILT.forEach(([k,n])=>{const b=document.createElement('button');b.className='pill';b.textContent=n;b.setAttribute('aria-pressed',k==='all');b.onclick=()=>{filt=k;$$('#filters .pill').forEach(x=>x.setAttribute('aria-pressed',x===b));renderGrid()};$('#filters').appendChild(b)});
 function vis(){return SETS.map((s,i)=>i).filter(i=>filt==='all'||SETS[i].c===filt)}
