@@ -181,7 +181,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .stamps{display:grid;grid-template-columns:repeat(5,minmax(0,58px));gap:10px;justify-content:start}
 .stamps button{aspect-ratio:1;border-radius:50%;border:2px dashed var(--blush);background:var(--paper);font-family:var(--type);font-size:12px;color:var(--muted);padding:0;display:grid;place-items:center}
 .stamps button.on{border-style:solid;border-color:var(--rasp);background:var(--rasp);color:#fff;animation:stamp .3s cubic-bezier(.2,.9,.2,1.6)}
-.stamps button:nth-child(5).on,.stamps button:nth-child(10).on{background:var(--gold);border-color:var(--gold)}
+.stamps button:nth-child(3).on,.stamps button:nth-child(5).on{background:var(--gold);border-color:var(--gold)}
 @keyframes stamp{from{transform:scale(1.5) rotate(-12deg)}}
 
 /* account + nail card */
@@ -659,7 +659,7 @@ textarea.inp{min-height:84px;resize:vertical}
     </div>
     <div class="pfoot" data-stagger>
       <div class="fineprint"><p><b>Length and shape change the price.</b> Long and extra long sets start higher and show a <b>+</b>, because the final price depends on how long you go.</p><p><b>Estimates are a starting point.</b> Detailed or complicated designs can cost more. I'll look at your inspo and confirm your exact price by DM before you pay.</p><p><b>Paying:</b> once I confirm your price, send it by Interac e-Transfer to <b>foking.good.nails@gmail.com</b>.</p></div>
-      <div class="card"><h3>the nail card</h3><p>Buy 5 sets and save 10%. Your 10th set is free. Millie stamps your card at pickup.</p><div class="stamps" id="stamps"></div><a class="btn btn-white btn-sm" href="#account" style="margin-top:12px">See my nail card</a></div>
+      <div class="card"><h3>the nail card</h3><p>Your 3rd set is 10% off. Your 5th set is free. Millie stamps your card at pickup.</p><div class="stamps" id="stamps"></div><a class="btn btn-white btn-sm" href="#account" style="margin-top:12px">See my nail card</a></div>
     </div>
   </section>
 
@@ -787,7 +787,7 @@ textarea.inp{min-height:84px;resize:vertical}
           <div class="ncard-top"><b>the nail card</b><span>card code <strong id="cardCode"></strong></span></div>
           <div class="ncard-st" id="myStamps"></div>
           <p id="cardMsg"></p>
-          <small>Buy 5 sets and save 10%. Your 10th set is free.</small>
+          <small>Your 3rd set is 10% off. Your 5th set is free.</small>
         </div>
         <div class="myorders"><h3>my orders</h3><div id="myOrders"><p class="muted">No orders yet. Orders you send while signed in show up here.</p></div></div>
         <div class="admin" id="adminOrders" hidden>
@@ -847,7 +847,7 @@ textarea.inp{min-height:84px;resize:vertical}
   <div class="jp-nails" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <h3 id="jpH">join the nail club</h3>
   <p>Make a free account to collect stamps on your nail card and keep track of your orders.</p>
-  <ul><li>5 sets: <b>10% off</b></li><li>10th set: <b>free</b></li></ul>
+  <ul><li>3rd set: <b>10% off</b></li><li>5th set: <b>free</b></li></ul>
   <button class="btn btn-fill" id="jpGo" type="button">Sign up free</button>
   <button class="jp-in" id="jpIn" type="button">I already have an account</button>
 </div></div>
@@ -976,7 +976,7 @@ TYPES.forEach((t,i)=>{const b=document.createElement('button');b.className='tile
   b.onclick=()=>{cT=i;$$('.tile').forEach((x,j)=>x.setAttribute('aria-pressed',j===i));calc()};$(i<3?'#tilesA':'#tilesB').appendChild(b)});
 LENS.forEach((l,i)=>{const b=document.createElement('button');b.textContent=l;b.setAttribute('aria-pressed',i===cL);b.onclick=()=>{cL=i;$$('#eLen button').forEach((x,j)=>x.setAttribute('aria-pressed',j===i));calc()};$('#eLen').appendChild(b)});
 $('#cOut').textContent='$10';if(promoOn()){$('#cOut').textContent='$9';showWas([10,10])}
-for(let i=1;i<=10;i++){const b=document.createElement('button');b.textContent=i===5?'10% off':i===10?'free!':i;b.setAttribute('aria-label','Stamp '+i);
+for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent=i===3?'10% off':i===5?'free!':i;b.setAttribute('aria-label','Stamp '+i);
   b.tabIndex=-1;b.setAttribute('aria-hidden','true');$('#stamps').appendChild(b)}
 
 /* ---------- 3D studio ---------- */
@@ -1193,7 +1193,7 @@ $('#sendBtn').onclick=async e=>{const btn=$('#sendBtn'),x=e.clientX,y=e.clientY;
     add('_subject','New order from '+$('#fName').value.trim()+' ('+orderCode+')');add('_cc','marcus2020li10@gmail.com');add('_captcha','false');add('_template','table');
     add('_next',location.origin+location.pathname+'#sent');add('_replyto',$('#fEmail').value.trim());
     add('From',$('#fName').value.trim());add('Order code',orderCode);add('Estimated price',(orderEst()||'TBD')+' (price may vary based on purchase)');add('Type of set',o.type);
-    add('_autoresponse',`Hi ${$('#fName').value.trim()}, thanks for your order with Foking Good Nails!\n\nYour order code: ${orderCode}\nType of set: ${o.type}\nShape and length: ${o.shape}, ${o.length}\nExtras: ${o.extras.join(', ')||'None'}\nAdd-ons: ${[...addOns].map(id=>ADDONS.find(a=>a.id===id).n).join(', ')||'None'}${promoOn()?'\\n10% off promo applied to your estimate':''}\nNeed it by: ${$('#fDate').value}\nEstimated price: ${orderEst()||'TBD'} (price may vary based on purchase)\n\nNext step: DM me on Instagram with your order code so we can finalize your price: ${DM_URL}\nOnce I confirm, pay by Interac e-Transfer to foking.good.nails@gmail.com.\n\nBring this receipt (or your order code) to pickup and I'll stamp your nail card. Buy 5 sets and save 10%, your 10th set is free.\n\n- Millie, Foking Good Nails`);
+    add('_autoresponse',`Hi ${$('#fName').value.trim()}, thanks for your order with Foking Good Nails!\n\nYour order code: ${orderCode}\nType of set: ${o.type}\nShape and length: ${o.shape}, ${o.length}\nExtras: ${o.extras.join(', ')||'None'}\nAdd-ons: ${[...addOns].map(id=>ADDONS.find(a=>a.id===id).n).join(', ')||'None'}${promoOn()?'\\n10% off promo applied to your estimate':''}\nNeed it by: ${$('#fDate').value}\nEstimated price: ${orderEst()||'TBD'} (price may vary based on purchase)\n\nNext step: DM me on Instagram with your order code so we can finalize your price: ${DM_URL}\nOnce I confirm, pay by Interac e-Transfer to foking.good.nails@gmail.com.\n\nBring this receipt (or your order code) to pickup and I'll stamp your nail card. Your 3rd set is 10% off and your 5th set is free.\n\n- Millie, Foking Good Nails`);
     add('Design',$('#fDesign').value.trim());add('Name',$('#fName').value.trim());add('Instagram',$('#fIg').value.trim()||'-');add('email',$('#fEmail').value.trim());add('Need it by',$('#fDate').value);
     add('Shape',o.shape);add('Length',o.length);add('Extras',o.extras.join(', ')||'None');add('Add-ons',[...addOns].map(id=>{const x=ADDONS.find(a=>a.id===id);return x.n+' (+$'+x.p+')'}).join(', ')||'None');add('Promo',promoOn()?'10% off (Dec 1-20) applied to the estimate':'-');add('Sizing',o.side+', '+o.coin+' coin');add('Notes',$('#fNotes').value.trim()||'-');
     add('Photos attached','Receipt + '+o.inspo.length+' inspo + '+o.thumb.length+' hand photo(s)');
@@ -1228,24 +1228,24 @@ $('#copyIg').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText('@f
   const sr=seg.getBoundingClientRect();$$('.acc-seg button').forEach(b=>{const r=b.getBoundingClientRect();b.classList.toggle('lit',sr.width&&(r.left+r.width*.72-sr.left)/sr.width*100<pct)});
   if(pct>=100&&!was&&e){bowBurst(sr.right-24,sr.top+sr.height/2,16)}}
  ['#aName','#aIg','#aEmail','#aPass'].forEach(id=>$(id).addEventListener('input',polish));
- function stampsHTML(n){let h='';for(let i=1;i<=10;i++)h+=`<i class="${i<=n?'on':''}" style="animation-delay:${i*.06}s">${i===5?'10%':i===10?'free':i}</i>`;return h}
+ function stampsHTML(n){let h='';for(let i=1;i<=5;i++)h+=`<i class="${i<=n?'on':''}" style="animation-delay:${i*.06}s">${i===3?'10%':i===5?'free':i}</i>`;return h}
  async function load(){if(!sb)return;const {data:{user}}=await sb.auth.getUser();me=user;
   $('#acctBtn').classList.toggle('on',!!me);if(!me){$('#adminOrders').hidden=true;$('#adBar').hidden=true;document.body.classList.remove('ascust')}$('#acctLbl').textContent=me?'My card':'Sign in';$('#accOut').hidden=!!me;$('#accIn').hidden=!me;if(!me){isAdmin=false;return}
   const [{data:p},{data:c},{data:ords},{data:adm}]=await Promise.all([sb.from('profiles').select('*').eq('id',me.id).maybeSingle(),sb.from('nail_cards').select('*').eq('user_id',me.id).maybeSingle(),sb.from('orders').select('code,created_at,estimate,set_type,status,final_price').eq('user_id',me.id).order('created_at',{ascending:false}),sb.rpc('is_admin')]);
   prof=p;isAdmin=!!adm;const n=c?c.stamps:0;
   $('#hiName').textContent='hi'+(p&&p.name?' '+p.name.split(' ')[0].toLowerCase():'')+'!';$('#cardCode').textContent=cardCode(me.id);$('#myStamps').innerHTML=stampsHTML(n);
-  $('#cardMsg').textContent=n>=10?'Your next set is free!':n>=5?`You've unlocked 10% off. ${10-n} more for a free set.`:`${n} of 10 stamps. ${5-n} more for 10% off.`;
+  $('#cardMsg').textContent=n>=5?'Card full! Millie will start you a new one.':n===4?'Your next set is free!':n===3?'1 more set, then your 5th set is free.':n===2?'Your next set is 10% off!':`${n} of 5 stamps. Your 3rd set is 10% off.`;
   $('#myOrders').innerHTML=ords&&ords.length?ords.map(o=>`<div class="ord"><b>${esc(o.code)}</b><span>${esc(o.set_type||'')}</span><span>${o.final_price!=null?'$'+(+o.final_price).toFixed(2):esc(o.estimate||'')}</span><span class="st st-${o.status}">${ST[o.status]||o.status}</span></div>`).join(''):'<p class="muted">No orders yet. Orders you send while signed in show up here.</p>';
   if(p){if(!$('#fName').value)$('#fName').value=p.name||'';if(!$('#fEmail').value)$('#fEmail').value=p.email||'';if(!$('#fIg').value)$('#fIg').value=p.instagram||''}
   $('#adminBox').hidden=!isAdmin;$('#adminOrders').hidden=!isAdmin;$('#adBar').hidden=!isAdmin||document.body.classList.contains('editing');if(isAdmin){loadCust();loadOrders()}}
  async function loadCust(){const [{data:ps},{data:cs},{data:os}]=await Promise.all([sb.from('profiles').select('id,name,email,instagram'),sb.from('nail_cards').select('user_id,stamps,completed'),sb.from('orders').select('user_id,code')]);
   const cm=Object.fromEntries((cs||[]).map(c=>[c.user_id,c]));allCust=(ps||[]).map(p=>({...p,stamps:cm[p.id]?cm[p.id].stamps:0,completed:cm[p.id]?cm[p.id].completed:0,code:cardCode(p.id),orders:(os||[]).filter(o=>o.user_id===p.id).map(o=>o.code)}));renderCust()}
  function renderCust(){const q=$('#adSearch').value.trim().toLowerCase();const list=allCust.filter(c=>!q||[c.name,c.email,c.instagram,c.code,...c.orders].some(v=>(v||'').toLowerCase().includes(q))).slice(0,40);
-  $('#adList').innerHTML=list.length?list.map(c=>`<div class="cust" data-id="${c.id}"><div><b>${esc(c.name||'(no name)')}</b><small>${esc(c.email)}${c.instagram?' · '+esc(c.instagram):''} · card ${c.code}${c.completed?' · '+c.completed+' full card'+(c.completed>1?'s':''):''}</small></div><div class="ct"><button data-d="-1" aria-label="Remove a stamp">−</button><span>${c.stamps}/10</span><button class="plus" data-d="1" aria-label="Add a stamp">+</button></div>${c.stamps>=10?'<button class="rs" data-r="1">Free set given, start a new card</button>':''}</div>`).join(''):'<p class="muted">No customers found.</p>'}
+  $('#adList').innerHTML=list.length?list.map(c=>`<div class="cust" data-id="${c.id}"><div><b>${esc(c.name||'(no name)')}</b><small>${esc(c.email)}${c.instagram?' · '+esc(c.instagram):''} · card ${c.code}${c.completed?' · '+c.completed+' full card'+(c.completed>1?'s':''):''}</small></div><div class="ct"><button data-d="-1" aria-label="Remove a stamp">−</button><span>${c.stamps}/5</span><button class="plus" data-d="1" aria-label="Add a stamp">+</button></div>${c.stamps>=5?'<button class="rs" data-r="1">Free set given, start a new card</button>':''}</div>`).join(''):'<p class="muted">No customers found.</p>'}
  $('#adSearch').addEventListener('input',renderCust);
  $('#adList').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('.cust').dataset.id;b.disabled=true;
   const r=b.dataset.r?await sb.rpc('reset_card',{target:id}):await sb.rpc('add_stamp',{target:id,delta:+b.dataset.d});b.disabled=false;
-  if(r.error){toast("Couldn't update that card");return}const c=allCust.find(x=>x.id===id);c.stamps=r.data.stamps;c.completed=r.data.completed;renderCust();if(+b.dataset.d===1)bowBurst(e.clientX,e.clientY,c.stamps===5||c.stamps===10?24:10);if(id===me.id)load()});
+  if(r.error){toast("Couldn't update that card");return}const c=allCust.find(x=>x.id===id);c.stamps=r.data.stamps;c.completed=r.data.completed;renderCust();if(+b.dataset.d===1)bowBurst(e.clientX,e.clientY,c.stamps===3||c.stamps===5?24:10);if(id===me.id)load()});
  $('#accForm').addEventListener('submit',async e=>{e.preventDefault();if(!sb){$('#aErr').textContent="Accounts aren't available right now. Try again later.";return}
   const email=$('#aEmail').value.trim(),pw=$('#aPass').value;$('#aErr').textContent='';$('#aOk').textContent='';
   if(!email||!$('#aEmail').checkValidity()){$('#aErr').textContent='Please enter a valid email.';return}if(pw.length<6){$('#aErr').textContent='Your password needs at least 6 characters.';return}
